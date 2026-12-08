@@ -16,6 +16,10 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+.dev.vars
+
+# Cloudflare / Wrangler
+.wrangler/
 
 # Dependencies (if any added later)
 node_modules/

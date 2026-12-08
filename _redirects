@@ -1,0 +1,3 @@
+# Redirects (301 legacy /blog -> /balkon; static aliases & /*.md handled by functions/_middleware.js)
+/blog /balkon 301
+/blog/* /balkon/:splat 301
