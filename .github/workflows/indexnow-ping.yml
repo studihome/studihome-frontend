@@ -1,0 +1,79 @@
+name: Auto Ping IndexNow on Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wait for Cloudflare Pages deployment
+        if: github.event_name == 'push'
+        run: sleep 60
+
+      - name: Fetch sitemap and submit URLs to IndexNow
+        run: |
+          python3 - <<'EOF'
+          import json
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          HOST = "studihome.id"
+          KEY = "a383b6cbcb704c04bf1dcb60f201d1af"
+          KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
+          SITEMAP_URL = f"https://{HOST}/sitemap.xml"
+
+          core_urls = [
+              f"https://{HOST}/",
+              f"https://{HOST}/balkon",
+              f"https://{HOST}/privasi",
+              f"https://{HOST}/ketentuan",
+              f"https://{HOST}/llms.txt",
+              f"https://{HOST}/llms-full.txt",
+              f"https://{HOST}/openapi.yaml",
+          ]
+
+          req = urllib.request.Request(
+              SITEMAP_URL,
+              headers={"User-Agent": "Studihome-IndexNow-Bot/1.0"}
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              xml_data = resp.read()
+
+          root = ET.fromstring(xml_data)
+          sitemap_urls = [
+              elem.text.strip()
+              for elem in root.findall(".//{*}loc")
+              if elem.text and elem.text.strip().startswith(f"https://{HOST}/")
+          ]
+
+          seen = set()
+          url_list = []
+          for u in core_urls + sitemap_urls:
+              if u not in seen:
+                  seen.add(u)
+                  url_list.append(u)
+
+          payload = json.dumps({
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": KEY_LOCATION,
+              "urlList": url_list[:10000],
+          }).encode("utf-8")
+
+          post_req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(post_req, timeout=20) as post_resp:
+              status = post_resp.status
+              print(f"IndexNow HTTP {status}: {len(url_list)} URL berhasil dikirim.")
+              if status not in (200, 202):
+                  raise SystemExit(f"Unexpected IndexNow status: {status}")
+          EOF
