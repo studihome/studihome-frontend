@@ -1,0 +1,7 @@
+# Redirects & Rewrites (exact routes first, then splat routes; SPA fallback handled automatically by Cloudflare Pages; dynamic /sitemap.xml & /*.md handled by Pages Functions)
+/blog /balkon 301
+/privasi /privacy.html 200
+/ketentuan /terms.html 200
+/dapur /dapur.html 200
+/blog/* /balkon/:splat 301
+/dapur/* /dapur.html 200
