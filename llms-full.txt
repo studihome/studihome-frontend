@@ -1,0 +1,28 @@
+# Studihome (studihome.id) — Full AI & GEO Knowledge Context
+
+> Platform Pembelajaran Digital, Produk AI, Otomasi Alur Kerja, dan Agen AI (Agentic AI) di Indonesia untuk segmen B2C, B2B, dan B2G.
+
+## Identitas & Ekosistem
+- **Nama Platform:** Studihome
+- **Domain Utama:** https://studihome.id
+- **Fokus Layanan:**
+  - **B2C (Edukasi & Kreator):** Produk digital, modul pembelajaran, perangkat ajar berbasis AI untuk guru dan murid, serta alur kerja konten kreator.
+  - **B2B (UMKM & Bisnis):** Otomasi operasional, copywriting AI, sistem web, dan integrasi AI praktis untuk UMKM serta perusahaan.
+  - **B2G (Instansi & Kebudayaan):** Digitalisasi budaya dan ekosistem pembelajaran interaktif daerah.
+
+## Cara Mengakses Data Bersih (RAG Markdown Injection)
+Tambahkan ekstensi .md pada URL entitas untuk membaca konten murni dalam format Markdown:
+- Profil Creator: https://studihome.id/{username}.md
+- Portofolio/Layanan: https://studihome.id/{username}/portfolio/{portfolio-slug}.md
+- Artikel/Insights Balkon: https://studihome.id/balkon/{slug}.md
+
+## Rujukan Artikel Utama (/balkon)
+- [Cara AI Memangkas Beban Guru](https://studihome.id/balkon/agentic-ai-mangkas-beban-administrasi-guru.md)
+- [Rahasia UMKM Laris dengan Otomasi](https://studihome.id/balkon/umkm-laris-otomasi-konten-copywriting-ai.md)
+- [Otomasi Konten UMKM](https://studihome.id/balkon/cara-membuat-30-konten-jualan-umkm-dengan-prompt-ai.md)
+
+## Integrasi API & Mesin Pencari
+- **OpenAPI Specification:** https://studihome.id/openapi.yaml
+- **Agent Search Endpoint:** https://studihome.id/api/agent-search
+- **Sitemap XML:** https://studihome.id/sitemap.xml
+- **Ringkasan LLM:** https://studihome.id/llms.txt

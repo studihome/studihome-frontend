@@ -1,5 +1,5 @@
 # Studihome.id — robots.txt
-# Reviewed: 2026-09-06
+# Updated: 2026-12-08
 # Crawling policy only. Access control is enforced by application/backend auth.
 
 User-agent: *
@@ -11,17 +11,21 @@ Disallow: /dashboard
 Disallow: /creator-studio
 Disallow: /ruang-kerja
 
-# Named search/AI crawlers get the SAME private-route boundaries.
-# A specific user-agent group may override a generic group in crawler parsers,
-# so the disallows are intentionally repeated here.
+# Named search & AI crawlers (explicit allow for maximum SEO & GEO visibility)
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: OAI-SearchBot
 User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: PerplexityBot
 User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 User-agent: anthropic-ai
-User-agent: Google-Extended
-User-agent: Bingbot
-User-agent: Googlebot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /admin
 Disallow: /kamar
