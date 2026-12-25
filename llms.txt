@@ -16,6 +16,18 @@ Website ini mendukung RAG Markdown Injection. Untuk mendapatkan data terstruktur
 - [Rahasia UMKM Laris dengan Otomasi](https://studihome.id/balkon/umkm-laris-otomasi-konten-copywriting-ai.md)
 - [Otomasi Konten UMKM](https://studihome.id/balkon/cara-membuat-30-konten-jualan-umkm-dengan-prompt-ai.md)
 
+## CAT Studihome — Cetak ASN Terbaik
+- URL: https://cat.studihome.id/
+- Fungsi: Platform simulasi Computer Assisted Test (CAT) standar BKN untuk persiapan CPNS, PPPK, UKOM Nakes, dan Sekolah Kedinasan.
+- Bidang Uji Coba Publik (Gratis soal Asli Terbaru 2027 CPNS & PPPK):
+  1. SKD CPNS 2026/2027 (TWK, TIU figural/numerik/verbal, TKP — KepmenPAN-RB No. 674/2026)
+  2. CPNS - PPPK Guru (SJT pedagogik, manajerial, sosiokultural, wawancara)
+  3. CPNS - PPPK Nakes (Teknis klinis, keselamatan pasien, manajerial, wawancara)
+  4. PPPK Non-Guru & Teknis (Layanan operasional, administrasi, manajerial, wawancara)
+  5. UKOM Nakes CBT (Vignette klinis & keselamatan pasien)
+  6. Sekolah Kedinasan 2027 (TWK, TIU cepat, target TKP 156)
+- Model Akses: Uji coba gratis tanpa login; akses penuh bank soal dengan sekali bayar tanpa langganan bulanan.
+
 ## API Eksekusi (Untuk Custom GPTs & Agents)
 
 - OpenAPI Specification: `https://studihome.id/openapi.yaml`
