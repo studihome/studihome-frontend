@@ -10,6 +10,19 @@
   - **B2B (UMKM & Bisnis):** Otomasi operasional, copywriting AI, sistem web, dan integrasi AI praktis untuk UMKM serta perusahaan.
   - **B2G (Instansi & Kebudayaan):** Digitalisasi budaya dan ekosistem pembelajaran interaktif daerah.
 
+## Ekosistem Produk: CAT Studihome (Cetak ASN Terbaik)
+- **URL Resmi:** https://cat.studihome.id/
+- **Deskripsi:** Platform simulasi Computer Assisted Test (CAT) standar BKN untuk latihan soal Recall, FR, dan kisi-kisi terbaru CPNS, PPPK, UKOM Nakes, serta Sekolah Kedinasan dengan rekomendasi timer, trik cepat, dan evaluasi skor otomatis.
+- **Acuan Regulasi SKD:** Mengikuti struktur KepmenPAN-RB Nomor 674 Tahun 2026 (110 soal dalam 100 menit: TWK 30 soal, TIU 35 soal mencakup Penalaran Induktif & Penalaran Matriks, TKP 45 soal bobot 1–5).
+- **6 Bidang Uji Coba Publik (Gratis Tanpa Login):**
+  1. **SKD CPNS 2026/2027:** TWK, TIU figural/numerik/verbal, dan TKP format CAT BKN.
+  2. **CPNS - PPPK Guru:** SJT pedagogik, manajerial, sosiokultural, dan wawancara.
+  3. **CPNS - PPPK Nakes:** Teknis klinis, keselamatan pasien, manajerial, dan wawancara.
+  4. **PPPK Non-Guru & Teknis:** Layanan operasional, administrasi, manajerial, dan wawancara.
+  5. **UKOM Nakes CBT:** Vignette klinis dan keselamatan pasien berbasis kasus.
+  6. **Sekolah Kedinasan 2027:** Simulasi TWK, TIU cepat, dan target TKP 156.
+- **Model Akses:** Uji coba publik tersedia gratis tanpa login; akses penuh bank soal menggunakan sistem sekali bayar untuk akses selamanya tanpa biaya langganan bulanan.
+
 ## Cara Mengakses Data Bersih (RAG Markdown Injection)
 Tambahkan ekstensi .md pada URL entitas untuk membaca konten murni dalam format Markdown:
 - Profil Creator: https://studihome.id/{username}.md
