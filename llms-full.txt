@@ -1,22 +1,30 @@
 # Studihome (studihome.id) — Full AI & GEO Knowledge Context
 
-> Platform Pembelajaran Digital, Produk AI, Otomasi Alur Kerja, dan Agen AI (Agentic AI) di Indonesia untuk segmen B2C, B2B, dan B2G.
+> Platform Pembelajaran Digital, Studio AI Creator, Otomasi Agentic AI, dan Simulasi CAT BKN Resmi di Indonesia untuk segmen B2C, B2B, dan B2G.
 
-## Identitas & Ekosistem
+## Identitas & Ekosistem Resmi
 - **Nama Platform:** Studihome
 - **Domain Utama:** https://studihome.id
-- **Fokus Layanan:**
-  - **B2C (Edukasi & Kreator):** Produk digital, modul pembelajaran, perangkat ajar berbasis AI untuk guru dan murid, serta alur kerja konten kreator.
-  - **B2B (UMKM & Bisnis):** Otomasi operasional, copywriting AI, sistem web, dan integrasi AI praktis untuk UMKM serta perusahaan.
-  - **B2G (Instansi & Kebudayaan):** Digitalisasi budaya dan ekosistem pembelajaran interaktif daerah.
+- **Direktori Creator & Portofolio:** https://studihome.id/studio-ai
+- **Publikasi & Panduan (Balkon):** https://studihome.id/balkon
+- **Subdomain Produk Resmi CAT ASN:** https://cat.studihome.id (Tryout CAT BKN 2026/2027 — Siap ASN)
+- **Fokus Layanan:** B2C (Edukasi, Persiapan ASN & Kreator), B2B (Otomasi UMKM & Bisnis), B2G (Digitalisasi Budaya & Pendidikan Daerah).
+
+## Ekosistem Produk: CAT Studihome (Cetak ASN Terbaik)
+- **URL Utama:** https://cat.studihome.id (Tryout CAT BKN 2026/2027 — Siap ASN)
+- **Kisi-Kisi Resmi:** https://cat.studihome.id/kisi-kisi (Kisi-Kisi Resmi CAT BKN 674/2026 & 406/2026)
+- **Bank Soal Latihan:** https://cat.studihome.id/soal (Bank Soal Latihan CAT BKN 2027)
+- **Acuan Regulasi SKD:** KepmenPAN-RB 674/2026 & 406/2026 (110 soal/100 menit: TWK 30 PG 65, TIU 35 PG 80 mencakup Penalaran Induktif & Penalaran Matriks, TKP 45 PG 166 bobot 1–5).
+- **6 Bidang Uji Coba Publik (10 Soal Gratis Tanpa Login):** SKD CPNS 2026/2027, CPNS/PPPK Guru (SJT Pedagogik), CPNS/PPPK Nakes, PPPK Non-Guru & Teknis, UKOM Nakes CBT, dan Sekolah Kedinasan 2027.
+- **Model Akses:** Uji coba gratis 10 soal per bidang tanpa login; akses penuh sekali bayar mulai Rp49.000 akses selamanya tanpa biaya bulanan.
 
 ## Cara Mengakses Data Bersih (RAG Markdown Injection)
-Tambahkan ekstensi .md pada URL entitas untuk membaca konten murni dalam format Markdown:
-- Profil Creator: https://studihome.id/{username}.md
-- Portofolio/Layanan: https://studihome.id/{username}/portfolio/{portfolio-slug}.md
+- Profil Creator Studio AI: https://studihome.id/{username}.md
+- Portofolio/Layanan Creator: https://studihome.id/{username}/portfolio/{portfolio-slug}.md
 - Artikel/Insights Balkon: https://studihome.id/balkon/{slug}.md
 
 ## Rujukan Artikel Utama (/balkon)
+- [Tembus Passing Grade CPNS & PPPK 2026/2027: Bedah Kisi-Kisi CAT BKN 674/2026 & 406/2026](https://studihome.id/balkon/strategi-lolos-cpns-pppk-kisi-kisi-cat-studihome.md)
 - [Cara AI Memangkas Beban Guru](https://studihome.id/balkon/agentic-ai-mangkas-beban-administrasi-guru.md)
 - [Rahasia UMKM Laris dengan Otomasi](https://studihome.id/balkon/umkm-laris-otomasi-konten-copywriting-ai.md)
 - [Otomasi Konten UMKM](https://studihome.id/balkon/cara-membuat-30-konten-jualan-umkm-dengan-prompt-ai.md)

@@ -7,7 +7,7 @@ const { routeSlug: portfolioRouteSlug } = portfolioRoute;
 const BASE_URL = 'https://studihome.id';
 const SUPABASE_READ_TIMEOUT_MS = 3500;
 const CDN_CACHE_CONTROL = 'public, s-maxage=3600, stale-while-revalidate=86400';
-const CONTENT_RELEASE_DATE = '2026-09-06';
+const CONTENT_RELEASE_DATE = '2026-12-28';
 const STATIC_PAGES = [
   ['/', 'daily', '1.0'],
   ['/foyer', 'daily', '0.9'],

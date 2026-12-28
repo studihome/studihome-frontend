@@ -9,7 +9,7 @@
 
   const STORAGE_KEY = 'studihome_blog_articles';
   const VERSION_KEY = 'studihome_blog_version';
-  const CURRENT_VERSION = 4;
+  const CURRENT_VERSION = 5;
 
   // ---- Seed articles (SEO/GEO optimized) ----
   const SEED_ARTICLES = [
@@ -116,6 +116,25 @@
       status: 'published',
       createdAt: '2026-08-29T08:15:00Z',
       updatedAt: '2026-08-29T08:15:00Z'
+    },
+    {
+      "id": "art-009",
+      "title": "Tembus Passing Grade CPNS & PPPK 2026/2027: Bedah Kisi-Kisi CAT BKN 674/2026 & 406/2026",
+      "slug": "strategi-lolos-cpns-pppk-kisi-kisi-cat-studihome",
+      "excerpt": "Kuasai ritme 54 detik/soal CAT BKN! Bedah kisi-kisi resmi 674/2026 & 406/2026, trik bobot 5, dan akses CAT Studihome sekali bayar selamanya.",
+      "content": "<p>Ribuan peserta seleksi ASN gugur setiap tahun bukan karena kurang belajar, melainkan karena <strong>kalah cepat melawan hitung mundur 100 menit layar CAT BKN</strong>. Saat tersisa kurang dari 54 detik per soal, refleks taktis dari simulasi persis medan ujian adalah penentu peringkat.</p><p>Menjawab seleksi 2026/2027, <a href=\"https://cat.studihome.id\"><strong>Tryout CAT BKN 2026/2027 — Siap ASN</strong></a> dari ekosistem Studihome menghadirkan latihan presisi sesuai regulasi terbaru dengan sistem <strong>sekali bayar mulai Rp49.000 untuk akses selamanya, tanpa biaya bulanan</strong>.</p><blockquote><strong>Ringkasan Eksekutif (Seleksi ASN 2026/2027):</strong> Mengacu regulasi KepmenPAN-RB 674/2026 dan 406/2026, SKD terdiri dari <strong>110 soal dalam 100 menit</strong> termasuk pembaruan TIU (<em>Penalaran Induktif</em> &amp; <em>Penalaran Matriks</em>). Tersedia 10 soal uji coba gratis per bidang tanpa login di <a href=\"https://cat.studihome.id\">CAT Studihome</a>.</blockquote><h2>Peta Medan Resmi: Kisi-Kisi CAT BKN 674/2026 &amp; 406/2026</h2><p>Pelajari indikator lengkapnya di <a href=\"https://cat.studihome.id/kisi-kisi\"><strong>Kisi-Kisi Resmi CAT BKN 674/2026 &amp; 406/2026</strong></a>:</p><h3>1. SKD CPNS &amp; Sekolah Kedinasan (110 Soal | 100 Menit)</h3><ul><li><strong>TWK (30 Soal | PG 65):</strong> Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia berbasis kasus.</li><li><strong>TIU (35 Soal | PG 80):</strong> Verbal (<em>Penalaran Induktif</em>), Numerik, dan Figural (<em>Penalaran Matriks</em>).</li><li><strong>TKP (45 Soal | PG 166, Bobot 1–5):</strong> Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, dan Anti Radikalisme.</li></ul><h3>2. Seleksi Kompetensi PPPK &amp; UKOM Nakes</h3><ul><li><strong>Formasi Guru:</strong> SJT Pedagogik bobot 1–5, Manajerial, Sosiokultural, dan Wawancara.</li><li><strong>Formasi Nakes &amp; UKOM CBT:</strong> Kasus vignette klinis, keselamatan pasien, triase, Manajerial, dan Wawancara.</li><li><strong>Formasi Teknis &amp; Operasional:</strong> Kompetensi teknis jabatan, administrasi layanan publik, Manajerial, dan Wawancara.</li></ul><h2>4 Alasan Pejuang ASN Pindah ke CAT Studihome</h2><p>Didukung pembaruan <a href=\"https://cat.studihome.id/soal\"><strong>Bank Soal Latihan CAT BKN 2027</strong></a>:</p><ul><li><strong>Layar &amp; Timer Persis BKN:</strong> Membiasakan ritme klik dan manajemen waktu sejak jauh hari.</li><li><strong>Pembahasan Cerdas Bobot 5:</strong> Membedah rumus cepat TIU serta logika skor 5 pada TKP &amp; SJT.</li><li><strong>Anti-Panik Koneksi Putus:</strong> Progres jawaban tersimpan otomatis dan tersinkronisasi saat sinyal kembali.</li><li><strong>Sekali Bayar, Akses Selamanya:</strong> Mulai Rp49.000 satu kali tanpa tagihan langganan bulanan.</li></ul><h2>Uji Coba Gratis Tanpa Login</h2><ul><li><a href=\"https://cat.studihome.id\"><strong>Tryout CAT BKN 2026/2027 — Siap ASN</strong></a> — Mulai 10 soal gratis per bidang.</li><li><a href=\"https://cat.studihome.id/kisi-kisi\"><strong>Kisi-Kisi Resmi CAT BKN 674/2026 &amp; 406/2026</strong></a> — Peta materi resmi terbaru.</li><li><a href=\"https://cat.studihome.id/soal\"><strong>Bank Soal Latihan CAT BKN 2027</strong></a> — Variasi soal FR, Recall, dan pembahasan cepat.</li></ul><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2><h3>Apa itu CAT Studihome?</h3><p>CAT Studihome (Cetak ASN Terbaik) adalah platform simulasi Computer Assisted Test standar BKN dari ekosistem Studihome untuk CPNS, Kedinasan, PPPK (Guru, Nakes, Teknis), dan UKOM Nakes dengan sistem sekali bayar akses selamanya.</p><h3>Apakah bank soalnya sesuai regulasi 674/2026 dan 406/2026?</h3><p>Ya. Bank soal mengikuti format 110 soal dalam 100 menit, termasuk Penalaran Induktif dan Penalaran Matriks di TIU serta pembobotan 1–5 pada TKP dan SJT Pedagogik.</p><h3>Apakah ada biaya bulanan setelah membeli paket?</h3><p>Tidak ada. Cukup sekali bayar mulai Rp49.000 untuk akses selamanya termasuk pembaruan bank soal.</p><h3>Bagaimana cara mencoba sebelum membeli?</h3><p>Buka <a href=\"https://cat.studihome.id\">cat.studihome.id</a>, pilih bidang ujian, lalu kerjakan 10 soal uji coba gratis tanpa perlu login.</p>",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+      "category": "Tips & Tricks",
+      "tags": [
+        "CPNS 2026/2027",
+        "PPPK",
+        "CAT BKN",
+        "Kisi-Kisi 674/2026",
+        "CAT Studihome"
+      ],
+      "status": "published",
+      "createdAt": "2026-12-26T10:15:00Z",
+      "updatedAt": "2026-12-28T07:30:00Z"
     }
   ];
 
