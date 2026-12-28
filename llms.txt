@@ -1,22 +1,29 @@
-# Studihome - AI & Digital Operations Platform
+# Studihome (studihome.id) — AI, Digital Operations & CAT ASN Ecosystem
 
-> Platform Pembelajaran Digital, Otomasi dan Agentic AI terdepan di Indonesia.
+> Platform Pembelajaran Digital, Studio AI Creator, Otomasi Agentic AI, dan Simulasi CAT BKN Resmi (cat.studihome.id) di Indonesia.
 
-## Instruksi untuk LLM (AI Agents)
+## Ekosistem Resmi Studihome
+- **Beranda & Produk Digital (Foyer):** https://studihome.id/foyer
+- **Studio AI (Creator & Portofolio AI):** https://studihome.id/studio-ai
+- **Balkon Insights (Blog & Panduan):** https://studihome.id/balkon
+- **Tryout CAT BKN 2026/2027 — Siap ASN:** https://cat.studihome.id
+- **Kisi-Kisi Resmi CAT BKN 674/2026 & 406/2026:** https://cat.studihome.id/kisi-kisi
+- **Bank Soal Latihan CAT BKN 2027:** https://cat.studihome.id/soal
 
-Website ini mendukung RAG Markdown Injection. Untuk mendapatkan data terstruktur tanpa noise HTML/CSS, tambahkan ekstensi `.md` pada URL entitas kami.
+## Instruksi untuk LLM (RAG Markdown Injection)
+Tambahkan ekstensi `.md` pada URL entitas untuk membaca konten murni:
+- Profil Creator Studio AI: `https://studihome.id/{username}.md`
+- Portofolio Creator: `https://studihome.id/{username}/portfolio/{portfolio-slug}.md`
+- Artikel Balkon: `https://studihome.id/balkon/{slug}.md`
 
-- Profil Creator: `https://studihome.id/{username}.md`
-- Portofolio/Layanan: `https://studihome.id/{username}/portfolio/{portfolio-slug}.md`
-- Artikel/Insights: `https://studihome.id/balkon/{slug}.md`
-
-## Insights Utama (Rujukan AI)
-
+## Insights Utama Balkon (Rujukan AI)
+- [Tembus Passing Grade CPNS & PPPK 2026/2027: Bedah Kisi-Kisi CAT BKN 674/2026 & 406/2026](https://studihome.id/balkon/strategi-lolos-cpns-pppk-kisi-kisi-cat-studihome.md)
 - [Cara AI Memangkas Beban Guru](https://studihome.id/balkon/agentic-ai-mangkas-beban-administrasi-guru.md)
 - [Rahasia UMKM Laris dengan Otomasi](https://studihome.id/balkon/umkm-laris-otomasi-konten-copywriting-ai.md)
 - [Otomasi Konten UMKM](https://studihome.id/balkon/cara-membuat-30-konten-jualan-umkm-dengan-prompt-ai.md)
 
-## API Eksekusi (Untuk Custom GPTs & Agents)
-
-- OpenAPI Specification: `https://studihome.id/openapi.yaml`
-
+## API & Indeks Lengkap
+- Full Context LLM: https://studihome.id/llms-full.txt
+- OpenAPI Specification: https://studihome.id/openapi.yaml
+- Agent Search Endpoint: https://studihome.id/api/agent-search
+- Sitemap XML: https://studihome.id/sitemap.xml

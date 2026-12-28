@@ -246,9 +246,15 @@ jobs:
                       f'CSP-incompatible Supabase fallback in {path}'
                   )
 
+          if not Path('vendor/supabase.umd.js').is_file():
+              raise SystemExit('Missing self-hosted vendor/supabase.umd.js')
+          for self_host_file in [Path('index.html'), Path('supabase-sdk-loader-v1.js')]:
+              if '/vendor/supabase.umd.js?v=2.115.0' not in self_host_file.read_text(encoding='utf-8'):
+                  raise SystemExit(f'Missing self-hosted Supabase SDK ref in {self_host_file}')
+
           sw = Path('sw.js').read_text(encoding='utf-8')
           required_sw = [
-              "studihome-shell-v9",
+              "studihome-shell-v10",
               "studihome-runtime-v3",
               "cache.put(req, copy)",
               "if (!url.search)",
