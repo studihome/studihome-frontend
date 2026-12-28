@@ -1,8 +1,7 @@
 import { onRequest as markdownOnRequest } from './api/markdown.js';
-import blogData from '../blog-data.js';
+import { getPublishedArticleBySlug } from './_lib/blog-store.js';
 import portfolioRoute from '../portfolio-route.js';
 
-const { SEED_ARTICLES = [] } = blogData || {};
 const { routeSlug: portfolioRouteSlug } = portfolioRoute;
 
 const BASE_URL = 'https://studihome.id';
@@ -183,9 +182,7 @@ async function resolveRouteSeo(pathname, env) {
   const balkonMatch = normalizedPath.match(/^\/balkon\/([^/]+)$/i);
   if (balkonMatch) {
     const reqSlug = decodeURIComponent(balkonMatch[1]).trim().toLowerCase();
-    const article = SEED_ARTICLES.find(
-      a => a && a.status === 'published' && String(a.slug || '').trim().toLowerCase() === reqSlug
-    );
+    const article = await getPublishedArticleBySlug(env, reqSlug);
     const canonical = `${BASE_URL}/balkon/${encodeURIComponent(reqSlug)}`;
     const alternateMd = `${canonical}.md`;
     if (article) {

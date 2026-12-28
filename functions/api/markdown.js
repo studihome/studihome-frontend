@@ -1,7 +1,6 @@
-import blogData from '../../blog-data.js';
+import { getPublishedArticleBySlug } from '../_lib/blog-store.js';
 import portfolioRoute from '../../portfolio-route.js';
 
-const { SEED_ARTICLES = [] } = blogData || {};
 const {
   routeSlug: portfolioRouteSlug,
   findByRouteSlug: findPortfolioByRouteSlug
@@ -214,7 +213,7 @@ export async function onRequest(context) {
   }
 
   if (isArticleRoute) {
-    const article = SEED_ARTICLES.find(item => item.status === 'published' && String(item.slug).toLowerCase() === segments[1]);
+    const article = await getPublishedArticleBySlug(env, segments[1]);
     if (!article) return sendError(404, '# 404 Not Found\n\nArtikel tidak ditemukan atau belum dipublikasikan.\n');
 
     let markdown = `# ${textBlock(article.title)}\n\n`;

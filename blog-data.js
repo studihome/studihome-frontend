@@ -9,7 +9,7 @@
 
   const STORAGE_KEY = 'studihome_blog_articles';
   const VERSION_KEY = 'studihome_blog_version';
-  const CURRENT_VERSION = 5;
+  const CURRENT_VERSION = 6;
 
   // ---- Seed articles (SEO/GEO optimized) ----
   const SEED_ARTICLES = [
@@ -135,6 +135,101 @@
       "status": "published",
       "createdAt": "2026-12-26T10:15:00Z",
       "updatedAt": "2026-12-28T07:30:00Z"
+    },
+    {
+      "id": "art-010",
+      "title": "Contoh Soal TIU Penalaran Induktif & Penalaran Matriks SKD CPNS 2026/2027 + Pembahasan Cepat (KepmenPAN-RB 674/2026)",
+      "slug": "contoh-soal-tiu-penalaran-induktif-matriks-skd-cpns-2026-2027",
+      "excerpt": "Analogi kata & ketidaksamaan gambar resmi dihapus! Latihan soal TIU Penalaran Induktif & Matriks SKD CPNS 2026/2027 + trik tembus PG 80.",
+      "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+      "category": "Tips & Tricks",
+      "tags": [
+        "Soal TIU CPNS 2026",
+        "Penalaran Induktif",
+        "Penalaran Matriks",
+        "KepmenPAN-RB 674/2026",
+        "CAT Studihome"
+      ],
+      "status": "published",
+      "createdAt": "2026-12-27T08:00:00Z",
+      "updatedAt": "2026-12-28T08:00:00Z",
+      "content": "<p>Banyak pelamar CPNS 2026/2027 masih berlatih menggunakan bank soal lawas 2023–2024 dan kaget di ruang ujian karena <strong>dua tipe soal TIU klasik—Analogi Kata dan Ketidaksamaan Gambar—resmi dihapus</strong>. Berdasarkan pembaruan <strong>KepmenPAN-RB No. 674 Tahun 2026</strong>, BKN menggantinya dengan dua materi berdaya saring lebih tinggi: <strong>Penalaran Induktif</strong> (Verbal) dan <strong>Penalaran Matriks</strong> (Figural).</p><blockquote><strong>Ringkasan Eksekutif (Fakta TIU SKD 2026/2027):</strong> Subtes TIU terdiri dari <strong>35 soal</strong> dalam total 110 soal / 100 menit dengan <strong>Passing Grade Umum 80</strong> (minimal 16 soal benar murni, target aman peringkat 130+). Latihan langsung simulasi timer resmi tersedia gratis 10 soal tanpa login di <a href=\"https://cat.studihome.id\"><strong>Tryout CAT BKN 2026/2027 — Siap ASN</strong></a>.</blockquote><h2>Apa Itu Soal TIU Penalaran Induktif &amp; Cara Cepat Menjawabnya?</h2><p>Penalaran Induktif menguji kemampuan menarik kesimpulan paling kuat dari pola data, kasus layanan publik, atau tren angka tanpa menambah asumsi di luar teks. Rumus aman di bawah 45 detik: <strong>eliminasi kata mutlak</strong> (<em>selalu, pasti, semua, tidak pernah</em>) kecuali benar-benar ditegaskan data.</p><h3>Contoh Soal 1 — Penalaran Induktif Berbasis Data</h3><p>Sebuah loket layanan publik mencatat rata-rata antrean harian: Januari 110 orang, Februari 135 orang, Maret 160 orang, dan April 185 orang. Pada periode sama, loket menambah 1 sistem pendaftaran daring setiap awal bulan. Kesimpulan yang paling kuat didukung data adalah...</p><ul><li><strong>A.</strong> Sistem pendaftaran daring menyebabkan jumlah keluhan warga menurun drastis.</li><li><strong>B.</strong> Tren jumlah pemohon layanan menunjukkan kenaikan konsisten sebesar 25 orang per bulan selama Januari–April.</li><li><strong>C.</strong> Pada bulan Mei jumlah pemohon pasti menembus 250 orang.</li><li><strong>D.</strong> Penambahan loket daring tidak berguna karena antrean tetap panjang.</li></ul><p><strong>Pembahasan Cepat:</strong> Jawaban tepat <strong>B</strong>. Selisih tiap bulan konsisten +25 (110 ke 135 ke 160 ke 185). Opsi A &amp; D menambah asumsi di luar teks, sedangkan opsi C memakai klaim mutlak yang meleset dari pola.</p><h2>Pola Wajib Soal TIU Penalaran Matriks 3x3 (Figural)</h2><p>Pada Penalaran Matriks, periksa <strong>3 aturan berurutan</strong> ini agar selesai di bawah 20 detik:</p><ul><li><strong>Aturan 1 (Rotasi &amp; Refleksi):</strong> Cek perputaran elemen 45° atau 90° dari kiri ke kanan.</li><li><strong>Aturan 2 (Penjumlahan/Eliminasi Elemen):</strong> Kolom 1 + Kolom 2 = Kolom 3 (garis sama hilang atau bergabung).</li><li><strong>Aturan 3 (Distribusi Unik):</strong> Tiap baris dan kolom memuat 3 bentuk dan 3 arsiran berbeda.</li></ul><h3>Contoh Soal 2 — Penalaran Matriks Logika Distribusi</h3><p>Baris pertama: [Lingkaran Hitam, Segitiga Putih, Persegi Arsir]; baris kedua: [Segitiga Arsir, Persegi Hitam, Lingkaran Putih]; baris ketiga: [Persegi Putih, Lingkaran Arsir, <strong>?</strong>].</p><p><strong>Pembahasan Cepat:</strong> Bentuk yang belum muncul adalah <strong>Segitiga</strong> dan warna yang belum muncul adalah <strong>Hitam</strong>. Jawabannya <strong>Segitiga Hitam</strong>.</p><h2>Strategi Ritme 54 Detik/Soal di CAT Studihome</h2><p>Pelajari indikator resminya di <a href=\"https://cat.studihome.id/kisi-kisi\"><strong>Kisi-Kisi Resmi CAT BKN 674/2026 &amp; 406/2026</strong></a> lalu uji ketangkasan Anda di <a href=\"https://cat.studihome.id/soal\"><strong>Bank Soal Latihan CAT BKN 2027</strong></a>. Cukup <strong>sekali bayar mulai Rp49.000 untuk akses selamanya</strong> tanpa biaya bulanan.</p><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2><h3>Apakah soal Analogi Kata masih keluar di SKD CPNS 2026/2027?</h3><p>Tidak. Berdasarkan pembaruan KepmenPAN-RB No. 674 Tahun 2026, tipe soal Analogi Kata dan Ketidaksamaan Gambar dihapus dan digantikan oleh Penalaran Induktif serta Penalaran Matriks.</p><h3>Berapa passing grade TIU SKD CPNS 2026/2027 jalur umum?</h3><p>Nilai ambang batas (passing grade) TIU jalur umum adalah 80 dari skor maksimal 175 (35 soal, +5 benar, 0 salah/kosong).</p><h3>Di mana bisa latihan soal Penalaran Induktif &amp; Matriks gratis?</h3><p>Anda dapat langsung mencoba 10 soal simulasi gratis per bidang tanpa login di cat.studihome.id lengkap dengan pembahasan cepat dan timer standar BKN.</p>"
+    },
+    {
+      "id": "art-011",
+      "title": "Bank Contoh Soal TWK Empat Konsensus Kebangsaan & TKP Bobot 5 (Update 674/2026): Trik Tembus Passing Grade 65–80–166",
+      "slug": "bank-soal-twk-empat-konsensus-tkp-bobot-5-passing-grade-cpns-2026",
+      "excerpt": "Bedah contoh soal TWK Empat Konsensus Kebangsaan & Literasi Refleksi serta kunci menebak skor 5 TKP TIK Etis dan Profesionalisme 674/2026.",
+      "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
+      "category": "Tips & Tricks",
+      "tags": [
+        "Soal TWK HOTS 2026",
+        "TKP Bobot 5",
+        "Passing Grade CPNS 2026",
+        "Empat Konsensus Kebangsaan",
+        "CAT Studihome"
+      ],
+      "status": "published",
+      "createdAt": "2026-12-27T11:00:00Z",
+      "updatedAt": "2026-12-28T08:00:00Z",
+      "content": "<p>Penyebab terbesar peserta CPNS gagal melaju ke tahap SKB adalah <strong>terpeleset 1–5 poin di TWK atau TKP</strong> karena terjebak opsi yang semuanya tampak baik. Di regulasi <strong>KepmenPAN-RB 674/2026</strong>, <em>Pilar Negara</em> diperbarui menjadi <strong>Empat Konsensus Kebangsaan</strong>, Bahasa Indonesia bergeser ke <strong>Literasi Refleksi (EYD V)</strong>, dan TKP menegaskan <strong>6 aspek wajib termasuk Profesionalisme serta TIK Etis</strong>.</p><blockquote><strong>Ringkasan Eksekutif (Target Aman SKD 2026/2027):</strong> Ambang batas CPNS Umum adalah <strong>TWK 65</strong> (30 soal), <strong>TIU 80</strong> (35 soal), dan <strong>TKP 166</strong> (45 soal; Sekolah Kedinasan 156). Cek indikator lengkap di <a href=\"https://cat.studihome.id/kisi-kisi\"><strong>Kisi-Kisi Resmi CAT BKN 674/2026 &amp; 406/2026</strong></a>.</blockquote><h2>Contoh Soal TWK HOTS — Empat Konsensus Kebangsaan</h2><p>Seorang pemodal besar bersedia mendanai koperasi desa dengan syarat hak suara Rapat Anggota Tahunan (RAT) dihitung dari besarnya setoran modal. Berdasarkan Pasal 33 ayat (1) UUD NRI 1945 dan sila kelima Pancasila, sikap pendamping koperasi paling tepat adalah...</p><ul><li><strong>A.</strong> Menyetujui syarat sementara demi mempercepat permodalan desa.</li><li><strong>B.</strong> Menolak seluruh pengusaha besar menjadi mitra ekonomi desa.</li><li><strong>C.</strong> Menjelaskan asas kekeluargaan dan prinsip satu anggota satu suara, sembari menawarkan kemitraan usaha sah tanpa mengubah hak suara RAT.</li><li><strong>D.</strong> Menyerahkan keputusan sepenuhnya pada perangkat desa.</li></ul><p><strong>Pembahasan Kunci:</strong> Jawaban <strong>C</strong>. TWK modern mengukur penerapan asas konstitusi secara solutif, adil, dan tidak ekstrem.</p><h2>Rumus Membedakan Skor 5 vs Skor 4 di TKP (6 Aspek Wajib)</h2><ul><li><strong>Pelayanan Publik:</strong> Pilih aksi yang <em>langsung menuntaskan masalah warga</em> sesuai SOP.</li><li><strong>TIK Etis (Update 2026):</strong> Pilih pemanfaatan teknologi untuk efisiensi <strong>sekaligus menjaga privasi data dan verifikasi sumber</strong>.</li><li><strong>Profesionalisme:</strong> Tuntaskan target kerja tanpa melanggar integritas meski ada tekanan rekan.</li><li><strong>Anti-Radikalisme:</strong> Tolak intoleransi lewat dialog edukatif dan jalur prosedural, bukan emosi sepihak.</li></ul><h3>Contoh Soal TKP — Adaptasi TIK Etis</h3><p>Rekan kerja meminta Anda mengunggah daftar NIK penerima bantuan sosial ke aplikasi AI publik gratis agar rekap selesai lebih cepat. <strong>Kunci Skor 5:</strong> Menolak mengunggah data pribadi warga ke layanan publik eksternal demi keamanan data, lalu membantu rekan mengolah rekap memakai perangkat resmi/lokal yang aman.</p><h2>Latih Refleks Skor 5 di Medan Ujian Asli</h2><p>Asah ketajaman membaca 45 kasus TKP dan 30 soal TWK HOTS lewat <a href=\"https://cat.studihome.id\"><strong>Tryout CAT BKN 2026/2027 — Siap ASN</strong></a> dan <a href=\"https://cat.studihome.id/soal\"><strong>Bank Soal Latihan CAT BKN 2027</strong></a>. Sekali bayar mulai Rp49.000, akses selamanya.</p><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2><h3>Apa beda Empat Konsensus Kebangsaan dengan Pilar Negara di TWK 2026?</h3><p>Substansinya mencakup Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika, namun di KepmenPAN-RB 674/2026 penamaannya resmi menjadi Empat Konsensus Kebangsaan berbasis studi kasus nyata ASN.</p><h3>Berapa minimal jawaban benar agar lolos passing grade TWK 65 dan TKP 166?</h3><p>TWK 65 minimal 13 soal benar dari 30 soal (+5/benar). TKP 166 dari 45 soal menuntut rata-rata minimal 3,7 per soal sehingga konsistensi skor 4 dan 5 adalah kunci aman.</p><h3>Bagaimana cara cepat menaikkan skor TKP di atas 190?</h3><p>Baca kalimat terakhir soal terlebih dahulu untuk mengenali aspeknya, eliminasi opsi pasif atau melanggar SOP, lalu pilih tindakan proaktif dan solutif.</p>"
+    },
+    {
+      "id": "art-012",
+      "title": "Contoh Soal PPPK 2026/2027 Lengkap (145 Soal: SJT Pedagogik Guru, Manajerial, Sosiokultural & Wawancara) + Kunci Skor Maksimal",
+      "slug": "contoh-soal-pppk-2026-2027-sjt-pedagogik-guru-manajerial-wawancara",
+      "excerpt": "Pahami struktur 145 soal PPPK (Teknis 90, Manajerial 25, Sosiokultural 20, Wawancara 10) + contoh soal SJT Pedagogik Guru bobot 1–5.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+      "category": "Tips & Tricks",
+      "tags": [
+        "Soal PPPK 2026",
+        "SJT Pedagogik Guru",
+        "PPPK Teknis Nakes",
+        "Manajerial Sosiokultural",
+        "CAT Studihome"
+      ],
+      "status": "published",
+      "createdAt": "2026-12-27T14:00:00Z",
+      "updatedAt": "2026-12-28T08:00:00Z",
+      "content": "<p>Berbeda dari SKD CPNS, <strong>Seleksi Kompetensi PPPK 2026/2027 memakai sistem pemeringkatan nilai tertinggi</strong> dari total <strong>145 soal dalam 130 menit</strong> (120 menit Kompetensi + 10 menit Wawancara). Anda wajib mengamankan skor puncak di <strong>Teknis/SJT (90 soal), Manajerial (25 soal), Sosiokultural (20 soal), dan Wawancara (10 soal)</strong>.</p><blockquote><strong>Ringkasan Eksekutif (Struktur 145 Soal PPPK):</strong> Kompetensi Teknis <strong>90 soal</strong> (Guru fokus <em>Situational Judgment Test</em> / SJT bobot 1–5; Teknis &amp; Nakes studi kasus jabatan), Manajerial <strong>25 soal</strong> (1–4), Sosiokultural <strong>20 soal</strong> (1–4), dan Wawancara <strong>10 soal</strong> (1–4). Simulasi resmi tersedia di <a href=\"https://cat.studihome.id\"><strong>Tryout CAT BKN 2026/2027 — Siap ASN</strong></a>.</blockquote><h2>Contoh Soal 1 — SJT Pedagogik PPPK Guru (Bobot 1–5)</h2><p>Di kelas heterogen, 6 siswa sangat cepat memahami pecahan sementara 5 siswa masih bingung konsep dasar pembilang dan penyebut. Langkah pembelajaran berdiferensiasi paling tepat adalah...</p><ul><li><strong>A.</strong> Melanjutkan materi ke bab berikutnya agar target kurikulum tepat waktu.</li><li><strong>B.</strong> Memberikan soal tambahan yang sama untuk seluruh siswa sebagai PR.</li><li><strong>C.</strong> Memetakan kesiapan belajar, mendampingi kelompok kecil 5 siswa dengan media konkret sambil memberi tantangan pemecahan masalah terapan bagi 6 siswa yang lebih cepat.</li><li><strong>D.</strong> Meminta 6 siswa yang pintar mengajar seluruh kelas menggantikan guru.</li></ul><p><strong>Kunci Skor 5:</strong> Opsi <strong>C</strong>. Prinsip emas SJT Guru: berpusat pada murid, asesmen diagnostik nyata, diferensiasi proses/konten, dan refleksi aktif.</p><h2>Contoh Soal 2 — Manajerial &amp; Sosiokultural (Bobot 1–4)</h2><p>Tim lintas unit terpecah pendapat karena perbedaan gaya kerja antar-generasi saat tenggat laporan tinggal 2 hari. <strong>Kunci Skor 4:</strong> Memfasilitasi diskusi singkat fokus pada target bersama, membagi peran sesuai kekuatan anggota tanpa menghakimi gaya kerja, dan menyepakati jadwal cek bersama hingga tuntas tepat waktu.</p><h2>Kunci Menaklukkan 10 Soal Wawancara PPPK dalam 10 Menit</h2><p>Wawancara berbasis komputer mengukur <strong>Integritas</strong> dan <strong>Moralitas</strong>. Pilih opsi yang menegaskan kejujuran penuh, penolakan tegas terhadap gratifikasi, loyalitas pelayanan publik di daerah penempatan, dan komitmen belajar berkelanjutan.</p><h2>Latihan Khusus Guru, Nakes, &amp; Teknis di CAT Studihome</h2><p>Akses paket bidang Anda di <a href=\"https://cat.studihome.id/soal\"><strong>Bank Soal Latihan CAT BKN 2027</strong></a> dan pelajari pemetaan indikator di <a href=\"https://cat.studihome.id/kisi-kisi\"><strong>Kisi-Kisi Resmi CAT BKN 674/2026 &amp; 406/2026</strong></a>. Uji coba 10 soal gratis tanpa login; akses penuh sekali bayar mulai Rp49.000 selamanya.</p><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2><h3>Berapa jumlah total soal dan durasi ujian PPPK 2026/2027?</h3><p>Total 145 soal: 90 Kompetensi Teknis, 25 Manajerial, 20 Sosiokultural (120 menit), plus 10 Wawancara berbasis komputer (10 menit).</p><h3>Apa kunci mendapat skor 5 pada soal SJT PPPK Guru?</h3><p>Prioritaskan kebutuhan belajar murid, gunakan pendekatan aktif berdiferensiasi, berkolaborasi dengan orang tua/sejawat, dan jaga etika profesi guru.</p><h3>Apakah CAT Studihome menyediakan latihan untuk PPPK Guru, Nakes, dan Teknis sekaligus?</h3><p>Ya. CAT Studihome menyediakan bidang terpisah untuk PPPK Guru (SJT Pedagogik), PPPK Nakes &amp; UKOM CBT, PPPK Teknis, SKD CPNS, dan Sekolah Kedinasan dengan bedah bobot lengkap.</p>"
+    },
+    {
+      "id": "art-013",
+      "title": "Panduan Lengkap Agentic AI untuk Guru 2026/2027: Buat Modul Ajar Pembelajaran Mendalam (RPM), CP–TP–ATP & Soal HOTS dalam 5 Menit",
+      "slug": "panduan-agentic-ai-guru-modul-ajar-pembelajaran-mendalam-rpm-2026",
+      "excerpt": "Pangkas 80% waktu administrasi guru! Alur Agentic AI menyusun RPM Pembelajaran Mendalam (Permendikdasmen 1/2026 & 10/2025), ATP, dan soal HOTS.",
+      "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+      "category": "AI & Pendidikan",
+      "tags": [
+        "Agentic AI Guru",
+        "Pembelajaran Mendalam",
+        "Modul Ajar RPM",
+        "Kurikulum Merdeka 2026",
+        "Paket Guru Produktif"
+      ],
+      "status": "published",
+      "createdAt": "2026-12-27T17:00:00Z",
+      "updatedAt": "2026-12-28T08:00:00Z",
+      "content": "<p>Sebagian besar guru menghabiskan 6 hingga 10 jam setiap pekan hanya untuk mengetik perangkat ajar, memetakan CP–TP–ATP, merakit rubrik asesmen, dan menyusun soal HOTS. Di tahun ajaran 2026/2027, mengetik perintah pendek di chatbot biasa menghasilkan dokumen generik yang tidak selaras dengan <strong>Permendikdasmen No. 1 Tahun 2026 (Standar Proses)</strong> dan <strong>8 Dimensi Profil Lulusan (Permendikdasmen No. 10 Tahun 2025)</strong>.</p><blockquote><strong>Ringkasan Eksekutif (Agentic AI Guru 2026/2027):</strong> <strong>Agentic AI Guru</strong> bekerja dengan alur berantai terkunci: memetakan <strong>CP BSKAP 046/H/KR/2025 ke TP/ATP lalu Rencana Pembelajaran Mendalam (RPM)</strong> dengan 3 pengalaman belajar (<em>Memahami, Mengaplikasi, Merefleksi</em>) serta prinsip <em>Berkesadaran, Bermakna, Menggembirakan</em>, hingga otomatis melahirkan soal HOTS dan rubrik rapor yang saling nyambung.</blockquote><h2>Mengapa Chatbot Biasa Gagal untuk Perangkat Ajar Pembelajaran Mendalam?</h2><ul><li><strong>Tanpa Konteks Fase &amp; Murid:</strong> Hasil sering melompat antar-jenjang dan tidak berdiferensiasi.</li><li><strong>Terputus antara Modul, Soal &amp; Rapor:</strong> Tujuan Pembelajaran di modul berbeda dari indikator soal sumatif.</li><li><strong>Minim Konteks Lokal Indonesia:</strong> Contoh kasus generik sehingga kurang bermakna bagi murid.</li></ul><h2>Kerangka 4-Langkah Agentic AI Guru (Siap Pakai)</h2><ol><li><strong>Kunci Peran &amp; Fase:</strong> Tetapkan kelas, fase, mata pelajaran, alokasi JP, dan kesiapan nyata murid.</li><li><strong>Peta CP ke TP &amp; ATP:</strong> Turunkan Capaian Pembelajaran menjadi Tujuan Pembelajaran terukur + 2–3 dimensi Profil Lulusan relevan.</li><li><strong>Rakit Pengalaman Belajar Mendalam:</strong> Wajibkan tahap <em>Memahami</em> (pertanyaan pemantik), <em>Mengaplikasi</em> (proyek/studi kasus lokal), dan <em>Merefleksi</em> (asesmen formatif).</li><li><strong>Turunkan ke Asesmen &amp; Soal HOTS:</strong> Dari TP yang sama, susun kisi-kisi, soal C4–C6, kunci jawaban, pembahasan, dan rubrik 4 level.</li></ol><h2>Contoh Prompt Master RPM Pembelajaran Mendalam</h2><blockquote><em>\"Bertindaklah sebagai Desainer Instruksional Kurikulum Merdeka ahli Pembelajaran Mendalam. Susun Rencana Pembelajaran Mendalam (RPM) untuk [Mapel/Kelas/Fase], topik [Topik], durasi [JP], mengacu Permendikdasmen 1/2026 &amp; 8 Dimensi Profil Lulusan. Wajib memuat: (1) Identifikasi kesiapan murid, (2) 2 TP terukur, (3) 3 pengalaman belajar Memahami–Mengaplikasi–Merefleksi berlatar lokal Indonesia, (4) Asesmen formatif + rubrik 4 level, dan (5) 5 soal HOTS C4–C6 lengkap pembahasan.\"</em></blockquote><h2>Solusi Instan Tanpa Ribet: Paket Lengkap Guru Produktif Studihome</h2><p>Di <a href=\"https://studihome.id/foyer\"><strong>Foyer Studihome — Paket Lengkap Guru Produktif</strong></a> (Rp99.000 sekali bayar), Anda langsung memperoleh <strong>Agentic Daily Guru</strong>, generator <strong>Modul Ajar / RPM Unlimited</strong>, dan bank prompt <strong>Soal Asesmen HOTS Unlimited</strong>. Untuk persiapan seleksi ASN, akses juga <a href=\"https://cat.studihome.id\"><strong>CAT Studihome</strong></a>.</p><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2><h3>Apa bedanya Agentic AI Guru dengan bertanya biasa ke ChatGPT atau Gemini?</h3><p>Chatbot biasa menjawab terpisah dan sering generik. Agentic AI Guru mengunci regulasi Kurikulum Merdeka, CP–TP–ATP, konteks kelas, dan menghubungkan modul, rubrik, hingga soal HOTS dalam satu alur.</p><h3>Apakah perangkat ajar hasil AI aman dipakai untuk supervisi kepala sekolah?</h3><p>Aman dan sangat efektif selama guru melakukan kurasi akhir sesuai karakter murid di kelas.</p><h3>Di mana mendapatkan paket prompt Agentic AI Guru siap pakai?</h3><p>Anda dapat mengakses Paket Lengkap Guru Produktif di studihome.id/foyer dengan sistem sekali bayar.</p>"
+    },
+    {
+      "id": "art-014",
+      "title": "Agentic AI untuk Kepala Sekolah 2026/2027: Otomasi Supervisi Akademik Pembelajaran Mendalam, Rapor Pendidikan ke RKAS/RKT & KSP",
+      "slug": "agentic-ai-kepala-sekolah-supervisi-akademik-rkas-rkt-ksp-2026",
+      "excerpt": "Transformasi kepemimpinan sekolah berbasis data! Pakai Agentic AI untuk supervisi akademik Pembelajaran Mendalam, analisis Rapor Pendidikan ke RKAS/RKT & KSP.",
+      "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80",
+      "category": "AI & Pendidikan",
+      "tags": [
+        "Agentic AI Kepala Sekolah",
+        "Supervisi Akademik",
+        "RKAS RKT Otomatis",
+        "KSP KOSP",
+        "Paket AI Kepala Sekolah Pro"
+      ],
+      "status": "published",
+      "createdAt": "2026-12-27T20:00:00Z",
+      "updatedAt": "2026-12-28T08:00:00Z",
+      "content": "<p>Tantangan terbesar Kepala Sekolah modern adalah <strong>tumpukan dokumen tata kelola yang menyita waktu kepemimpinan instruksional</strong>: membedah akar masalah Rapor Pendidikan, menyusun Perencanaan Berbasis Data (PBD) ke dalam RKT dan RKAS, merevisi KSP/KOSP, sekaligus melaksanakan supervisi akademik yang manusiawi kepada seluruh guru.</p><blockquote><strong>Ringkasan Eksekutif (Kepemimpinan Sekolah Berbasis Agentic AI):</strong> Dengan alur <strong>Agentic AI Kepala Sekolah</strong>, indikator Rapor Pendidikan langsung terpetakan menjadi matriks <em>Identifikasi–Refleksi–Benahi</em>, draf RKT/RKAS, instrumen supervisi berbasis <strong>Pembelajaran Mendalam</strong> (pra-observasi, observasi kelas, dialog reflektif), hingga Rencana Tindak Lanjut (RTL) guru dalam hitungan menit.</blockquote><h2>3 Sektor Strategis yang Langsung Berubah dengan Agentic AI</h2><h3>1. Supervisi Akademik Kemitraan Berbasis Pembelajaran Mendalam</h3><ul><li><strong>Pra-Observasi:</strong> Menyepakati fokus peningkatan kelas (pertanyaan pemantik &amp; diferensiasi).</li><li><strong>Observasi Kelas:</strong> Rubrik ringkas indikator <em>Berkesadaran, Bermakna, Menggembirakan</em>.</li><li><strong>Pasca-Observasi &amp; RTL:</strong> Draf umpan balik apresiatif yang spesifik dan menghasilkan RTL 30 hari terukur per guru.</li></ul><h3>2. Perencanaan Berbasis Data (PBD): Rapor Pendidikan ke RKT &amp; RKAS</h3><p>Masukkan ringkasan indikator merah/kuning Rapor Pendidikan (tanpa data pribadi sensitif), lalu biarkan alur AI memecah akar masalah menjadi program prioritas, indikator keberhasilan, jadwal semester, serta draf usulan RKT dan RKAS yang akuntabel.</p><h3>3. Penyusunan &amp; Review KSP / KOSP Tanpa Begadang</h3><p>Mempercepat penyusunan analisis karakteristik satuan pendidikan, penyelarasan visi-misi dengan 8 Dimensi Profil Lulusan, pengorganisasian intrakurikuler–kokurikuler, hingga kalender evaluasi kurikulum secara konsisten antar-bab.</p><h2>Contoh Prompt Eksekutif Supervisi &amp; RTL Kepala Sekolah</h2><blockquote><em>\"Bertindaklah sebagai Konsultan Kepemimpinan Instruksional &amp; Pengawas Sekolah ahli Pembelajaran Mendalam. Berdasarkan catatan observasi kelas berikut: [ringkasan temuan kelas], susun: (1) 3 poin apresiasi konkret bagi guru, (2) 2 area penguatan prioritas keterlibatan murid, (3) 4 pertanyaan coaching reflektif pasca-observasi, dan (4) Tabel RTL 30 hari yang realistis.\"</em></blockquote><h2>Siap Dipakai Hari Ini: Paket AI Kepala Sekolah Pro Studihome</h2><p>Dapatkan sistem siap pakai di <a href=\"https://studihome.id/foyer\"><strong>Foyer Studihome — Paket AI Kepala Sekolah Pro</strong></a> (Rp99.000 sekali bayar): lengkap dengan <strong>Prompt Supervisi &amp; Evaluasi Kinerja Guru</strong>, <strong>Generator RKAS &amp; RKT Otomatis</strong>, dan <strong>Template Dokumen KOSP/KSP</strong>. Jelajahi juga kolaborasi kreator digital di <a href=\"https://studihome.id/studio-ai\"><strong>Studio AI Studihome</strong></a>.</p><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2><h3>Apakah penggunaan AI untuk RKT, RKAS, dan KSP diperbolehkan untuk sekolah?</h3><p>Diperbolehkan sebagai alat bantu draf dan analisis data selama Kepala Sekolah bersama Tim Pengembang Kurikulum memverifikasi akurasi, menjaga privasi data, dan menyesuaikan keputusan dengan kondisi nyata sekolah.</p><h3>Bagaimana menjaga keamanan data sekolah saat memakai Agentic AI?</h3><p>Jangan pernah memasukkan NIK, nomor rekening, atau data pribadi sensitif murid/guru ke layanan AI publik. Gunakan data agregat, indikator mutu, atau inisial.</p><h3>Apa saja isi Paket AI Kepala Sekolah Pro di Studihome?</h3><p>Mencakup alur prompt supervisi &amp; evaluasi kinerja guru, generator RKAS &amp; RKT berbasis data, template dokumen KSP/KOSP, dan panduan kepemimpinan instruksional di studihome.id/foyer.</p>"
     }
   ];
 
@@ -796,6 +891,142 @@
       flushLegacyUrl();
     }
   }
+
+
+  /* === STUDIHOME_BLOG_CLOUD_SYNC_AUTO_INDEX === */
+  function installBlogCloudSyncAndAutoIndex() {
+    if (typeof window === 'undefined' || !window.App || !window.App.blog) return;
+    const api = window.App.blog;
+    if (api.__cloudSyncInstalled) return;
+    api.__cloudSyncInstalled = true;
+
+    const toDbRow = (a) => ({
+      id: String(a.id),
+      slug: String(a.slug || '').trim().toLowerCase(),
+      title: String(a.title || '').trim(),
+      excerpt: String(a.excerpt || '').trim(),
+      content: String(a.content || ''),
+      image: String(a.image || '').trim(),
+      category: String(a.category || 'Tips & Tricks').trim(),
+      tags: Array.isArray(a.tags) ? a.tags : [],
+      status: a.status === 'published' ? 'published' : 'draft',
+      created_at: a.createdAt || new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    });
+
+    const fromDbRow = (r) => ({
+      id: r.id,
+      slug: r.slug,
+      title: r.title,
+      excerpt: r.excerpt || '',
+      content: r.content || '',
+      image: r.image || '',
+      category: r.category || 'Tips & Tricks',
+      tags: Array.isArray(r.tags) ? r.tags : [],
+      status: r.status || 'published',
+      createdAt: r.created_at,
+      updatedAt: r.updated_at || r.created_at
+    });
+
+    async function hydrateFromSupabase() {
+      const db = window.supabaseClient;
+      if (!db || api.__hydrating) return;
+      api.__hydrating = true;
+      try {
+        const { data, error } = await db
+          .from('blog_articles')
+          .select('id,slug,title,excerpt,content,image,category,tags,status,created_at,updated_at')
+          .order('created_at', { ascending: false })
+          .limit(300);
+        if (error || !Array.isArray(data) || !data.length) return;
+
+        const local = api.getAll();
+        const byKey = new Map();
+        local.forEach(item => { if (item?.slug) byKey.set(String(item.slug).toLowerCase(), item); });
+        let changed = false;
+        data.forEach(row => {
+          const mapped = fromDbRow(row);
+          const key = String(mapped.slug || '').toLowerCase();
+          if (!key) return;
+          const prev = byKey.get(key);
+          if (!prev || String(prev.updatedAt || '') !== String(mapped.updatedAt || '') || prev.title !== mapped.title) {
+            changed = true;
+          }
+          byKey.set(key, mapped);
+        });
+
+        if (changed) {
+          const merged = Array.from(byKey.values()).sort(
+            (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+          );
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch {}
+          if (typeof api.renderHomePreview === 'function') { try { api.renderHomePreview(); } catch {} }
+          if (typeof api.renderList === 'function' && window.location.pathname.startsWith('/balkon')) {
+            try { api.renderList(); } catch {}
+          }
+        }
+      } catch { /* fallback aman ke localStorage + SEED_ARTICLES */ }
+      finally { api.__hydrating = false; }
+    }
+
+    async function syncAndAutoPush(saved) {
+      const db = window.supabaseClient;
+      if (!db || !saved || !saved.slug) return;
+      try {
+        const { data: sessionData } = await db.auth.getSession();
+        const token = sessionData?.session?.access_token;
+        if (!token) return;
+
+        const { error } = await db.from('blog_articles').upsert(toDbRow(saved), { onConflict: 'id' });
+        if (error) {
+          window.App?.ui?.toast?.('Tersimpan lokal (Cloud sync pending: jalankan Migrasi 47 di Supabase).', 'info');
+          return;
+        }
+
+        if (saved.status === 'published') {
+          const pushRes = await fetch('/api/blog-index-push', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+            body: JSON.stringify({ slug: saved.slug })
+          });
+          const info = await pushRes.json().catch(() => ({}));
+          if (pushRes.ok && info.success) {
+            window.App?.ui?.toast?.('Cloud sync & Auto-Index (IndexNow + Google WebSub) berhasil!', 'success');
+          } else if (pushRes.status === 429) {
+            window.App?.ui?.toast?.('Tersimpan di Cloud! Auto-Index menunggu cooldown 10 menit.', 'info');
+          } else if (pushRes.status === 422 && info.error) {
+            window.App?.ui?.toast?.('Tersimpan di Cloud. ' + info.error, 'info');
+          }
+        }
+      } catch { /* jangan ganggu alur simpan lokal */ }
+    }
+
+    const origSave = api.save.bind(api);
+    api.save = function (article) {
+      const result = origSave(article);
+      const saved = (result && result.slug) ? result : (article?.id ? api.getById(article.id) : api.getAll().find(a => a.title === article?.title));
+      if (saved) syncAndAutoPush(saved);
+      return result;
+    };
+
+    const origRemove = api.remove.bind(api);
+    api.remove = function (id) {
+      const result = origRemove(id);
+      const db = window.supabaseClient;
+      if (db && id) {
+        db.auth.getSession().then(({ data }) => {
+          if (data?.session?.access_token) db.from('blog_articles').delete().eq('id', id).then(() => {});
+        }).catch(() => {});
+      }
+      return result;
+    };
+
+    api.syncFromCloud = hydrateFromSupabase;
+    if (window.supabaseClient) hydrateFromSupabase();
+    window.addEventListener('studihome:supabase-client-ready', hydrateFromSupabase, { once: true });
+  }
+
+  installBlogCloudSyncAndAutoIndex();
 
   installLegacyBlogCanonicalRedirect();
 })();

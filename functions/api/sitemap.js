@@ -1,12 +1,11 @@
-import blogData from '../../blog-data.js';
+import { getPublishedArticles } from '../_lib/blog-store.js';
 import portfolioRoute from '../../portfolio-route.js';
 
-const { SEED_ARTICLES = [] } = blogData || {};
 const { routeSlug: portfolioRouteSlug } = portfolioRoute;
 
 const BASE_URL = 'https://studihome.id';
 const SUPABASE_READ_TIMEOUT_MS = 3500;
-const CDN_CACHE_CONTROL = 'public, s-maxage=3600, stale-while-revalidate=86400';
+const CDN_CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=3600';
 const CONTENT_RELEASE_DATE = '2026-12-28';
 const STATIC_PAGES = [
   ['/', 'daily', '1.0'],
@@ -114,17 +113,18 @@ export async function onRequest(context) {
     Authorization: `Bearer ${supabaseAnonKey}`,
     Accept: 'application/json'
   };
-  const [creators, categories, portfolios] = await Promise.all([
+  const [creators, categories, portfolios, publishedArticles] = await Promise.all([
     readList(base, headers, 'creator_profiles?is_published=eq.true&select=id,username,display_name,avatar_url,updated_at&order=updated_at.desc&limit=5000'),
     readList(base, headers, 'ai_categories?is_active=eq.true&select=slug&order=name.asc&limit=200'),
-    readList(base, headers, 'creator_portfolios?is_active=eq.true&select=id,creator_id,title,media_url,media_type,created_at&order=created_at.desc&limit=5000')
+    readList(base, headers, 'creator_portfolios?is_active=eq.true&select=id,creator_id,title,media_url,media_type,created_at&order=created_at.desc&limit=5000'),
+    getPublishedArticles(env)
   ]);
 
   let entries = STATIC_PAGES.map(([path, freq, priority]) => buildUrl(path, CONTENT_RELEASE_DATE, freq, priority)).join('');
 
   // Published Balkon articles (same source as the /balkon/:slug.md Markdown
   // endpoint) so crawlers and AI engines discover every article URL directly.
-  SEED_ARTICLES.filter(article => article && article.status === 'published' && String(article.slug || '').trim())
+  publishedArticles.filter(article => article && article.status === 'published' && String(article.slug || '').trim())
     .forEach(article => {
       const slug = String(article.slug).trim().toLowerCase();
       entries += buildUrl(
