@@ -1402,51 +1402,55 @@
     <!-- FOOTER SECTION -->
     <style>
       .sh-footer-grid{display:flex;flex-direction:column;gap:14px}
-      .sh-footer-top{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
-      .sh-footer-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px}
-      .sh-footer-pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:9999px;font-size:11px;line-height:1.35;text-decoration:none;transition:all .2s ease}
+      .sh-footer-row{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px}
+      .sh-footer-row-top{padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+      .sh-footer-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;line-height:1.4}
+      .sh-footer-label{color:#FACC15;font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+      .sh-footer-link{color:#dbeafe;text-decoration:none;transition:color .2s ease;white-space:nowrap}
+      .sh-footer-link:hover{color:#fff}
+      .sh-footer-pill{display:inline-flex;align-items:center;padding:4px 11px;border-radius:9999px;font-size:11px;line-height:1.35;text-decoration:none;transition:all .2s ease}
       .sh-footer-pill-main{background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.45);color:#fff;font-weight:700}
       .sh-footer-pill-main:hover{background:rgba(250,204,21,.24);color:#FACC15}
       .sh-footer-pill-sub{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#dbeafe}
       .sh-footer-pill-sub:hover{background:rgba(255,255,255,.15);color:#fff}
       @media (min-width:1024px){
-        .sh-footer-top{flex-direction:row}
+        .sh-footer-row{flex-direction:row}
         .sh-footer-nav-left{justify-content:flex-start}
         .sh-footer-nav-right{justify-content:flex-end}
       }
     </style>
     <footer class="site-footer mt-auto border-t border-slate-200 bg-footer-gradient text-white py-6 sm:py-8 px-4 shadow-inner">
         <div class="max-w-7xl mx-auto sh-footer-grid text-xs font-medium">
-            <div class="sh-footer-top">
+            <div class="sh-footer-row sh-footer-row-top">
                 <nav aria-label="Ekosistem Studihome" class="sh-footer-nav sh-footer-nav-left">
-                    <span class="text-[#FACC15] font-bold uppercase tracking-wider" style="font-size:10px">✦ Ekosistem</span>
-                    <a href="/foyer" class="text-blue-100 hover:text-white transition-colors">Foyer</a>
-                    <a href="/studio-ai" class="text-blue-100 hover:text-white transition-colors">Studio AI</a>
-                    <a href="/balkon" class="text-blue-100 hover:text-white transition-colors">Balkon</a>
-                    <a href="/ai-untuk-guru" class="text-blue-100 hover:text-white transition-colors">AI Guru</a>
-                    <a href="/ai-untuk-umkm" class="text-blue-100 hover:text-white transition-colors">AI UMKM</a>
+                    <span class="sh-footer-label">✦ Ekosistem</span>
+                    <a href="/foyer" class="sh-footer-link">Foyer</a>
+                    <a href="/studio-ai" class="sh-footer-link">Studio AI</a>
+                    <a href="/balkon" class="sh-footer-link">Balkon</a>
+                    <a href="/ai-untuk-guru" class="sh-footer-link">AI Guru</a>
+                    <a href="/ai-untuk-umkm" class="sh-footer-link">AI UMKM</a>
                 </nav>
-                <nav aria-label="Ekosistem CAT ASN Studihome" class="sh-footer-nav sh-footer-nav-right">
-                    <span class="text-[#FACC15] font-bold uppercase tracking-wider" style="font-size:10px">✦ Siap ASN</span>
-                    <a href="https://cat.studihome.id" class="sh-footer-pill sh-footer-pill-main">Tryout CAT BKN 2026/2027 — Siap ASN</a>
-                    <a href="https://cat.studihome.id/kisi-kisi" class="sh-footer-pill sh-footer-pill-sub">Kisi-Kisi Resmi CAT BKN 674/2026 &amp; 406/2026</a>
-                    <a href="https://cat.studihome.id/soal" class="sh-footer-pill sh-footer-pill-sub">Bank Soal Latihan CAT BKN 2027</a>
-                </nav>
-            </div>
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-2 text-center sm:text-left">
-                    <span class="font-extrabold text-white text-sm">Studihome</span>
-                    <span class="text-[#FACC15] font-black">✦</span>
-                    <span class="text-blue-100">2026 &copy; All Rights Reserved.</span>
-                </div>
-                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-                    <a href="#install" onclick="window.StudihomePWA && window.StudihomePWA.show()" class="text-blue-100 hover:text-white transition-colors">Instal</a>
-                    <a href="/privasi" class="text-blue-100 hover:text-white transition-colors">Privasi</a>
-                    <a href="/ketentuan" class="text-blue-100 hover:text-white transition-colors">Ketentuan</a>
+                <div class="sh-footer-nav sh-footer-nav-right">
+                    <a href="#install" onclick="window.StudihomePWA && window.StudihomePWA.show()" class="sh-footer-link">Instal</a>
+                    <a href="/privasi" class="sh-footer-link">Privasi</a>
+                    <a href="/ketentuan" class="sh-footer-link">Ketentuan</a>
                     <a href="https://wa.me/6285111581115" target="_blank" rel="noopener noreferrer" class="hover:brightness-110 font-bold flex items-center gap-1.5 text-slate-900 bg-gradient-to-r from-[#EAB308] to-[#F59E0B] px-3.5 py-1.5 rounded-xl shadow-xs transition-all text-xs">
                         <i class="fa-brands fa-whatsapp text-slate-900 text-sm"></i> Bantuan
                     </a>
                 </div>
+            </div>
+            <div class="sh-footer-row">
+                <div class="flex items-center gap-2 text-center sm:text-left" style="white-space:nowrap">
+                    <span class="font-extrabold text-white text-sm">Studihome</span>
+                    <span class="text-[#FACC15] font-black">✦</span>
+                    <span class="text-blue-100">2026 &copy; All Rights Reserved.</span>
+                </div>
+                <nav aria-label="Ekosistem CAT ASN Studihome" class="sh-footer-nav sh-footer-nav-right">
+                    <span class="sh-footer-label">✦ Siap ASN</span>
+                    <a href="https://cat.studihome.id" class="sh-footer-pill sh-footer-pill-main">Tryout CAT BKN 2026/2027 — Siap ASN</a>
+                    <a href="https://cat.studihome.id/kisi-kisi" class="sh-footer-pill sh-footer-pill-sub">Kisi-Kisi Resmi CAT BKN 674/2026 &amp; 406/2026</a>
+                    <a href="https://cat.studihome.id/soal" class="sh-footer-pill sh-footer-pill-sub">Bank Soal Latihan CAT BKN 2027</a>
+                </nav>
             </div>
         </div>
     </footer>
