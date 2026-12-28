@@ -38,7 +38,7 @@ assert(workflow.includes("'browser.runtime'"), 'First-party browser.runtime guar
 assert(index.includes("updateViaCache: 'none'"), 'Home must bypass HTTP cache when checking sw.js updates');
 assert(dapur.includes("updateViaCache: 'none'"), 'Dapur must bypass HTTP cache when checking sw.js updates');
 const sw = fs.readFileSync('sw.js', 'utf8');
-assert(sw.includes("studihome-shell-v9"), 'PWA shell cache generation must stay rotated to v9');
+assert(sw.includes("studihome-shell-v10"), 'PWA shell cache generation must stay rotated to v10');
 assert(sw.includes("studihome-runtime-v3"), 'PWA runtime cache generation must stay rotated to v3');
 assert(index.includes("AUTO_WINDOW_TTL = 24 * 60 * 60 * 1000"), 'PWA automatic quota window must reset after 24 hours');
 assert(index.includes("AUTO_MAX_PER_WINDOW = 3"), 'PWA automatic quota must allow at most 3 impressions per 24 hours');
