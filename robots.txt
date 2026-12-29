@@ -1,6 +1,125 @@
-# Studihome.id — robots.txt
-# Updated: 2026-12-08
-# Crawling policy only. Access control is enforced by application/backend auth.
+# Studihome (studihome.id) — Multi-Platform SEO & GEO Robots Policy
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin
+Disallow: /kamar
+Disallow: /dapur
+Disallow: /dashboard
+Disallow: /creator-studio
+Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
 
 User-agent: *
 Allow: /
@@ -10,28 +129,8 @@ Disallow: /dapur
 Disallow: /dashboard
 Disallow: /creator-studio
 Disallow: /ruang-kerja
-
-# Named search & AI crawlers (explicit allow for maximum SEO & GEO visibility)
-User-agent: Googlebot
-User-agent: Google-Extended
-User-agent: Bingbot
-User-agent: OAI-SearchBot
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: PerplexityBot
-User-agent: ClaudeBot
-User-agent: Claude-SearchBot
-User-agent: anthropic-ai
-User-agent: Applebot
-User-agent: Applebot-Extended
-User-agent: DuckAssistBot
-User-agent: Meta-ExternalAgent
-Allow: /
-Disallow: /admin
-Disallow: /kamar
-Disallow: /dapur
-Disallow: /dashboard
-Disallow: /creator-studio
-Disallow: /ruang-kerja
+Disallow: /reset-password
+Disallow: /api/
 
 Sitemap: https://studihome.id/sitemap.xml
+Sitemap: https://studihome.id/rss.xml

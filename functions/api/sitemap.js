@@ -1,4 +1,4 @@
-import { getPublishedArticles } from '../_lib/blog-store.js';
+import { getPublishedArticles, countWords } from '../_lib/blog-store.js';
 import portfolioRoute from '../../portfolio-route.js';
 
 const { routeSlug: portfolioRouteSlug } = portfolioRoute;
@@ -124,7 +124,7 @@ export async function onRequest(context) {
 
   // Published Balkon articles (same source as the /balkon/:slug.md Markdown
   // endpoint) so crawlers and AI engines discover every article URL directly.
-  publishedArticles.filter(article => article && article.status === 'published' && String(article.slug || '').trim())
+  publishedArticles.filter(article => article && article.status === 'published' && String(article.slug || '').trim() && countWords(article.content) >= 200)
     .forEach(article => {
       const slug = String(article.slug).trim().toLowerCase();
       entries += buildUrl(
@@ -136,13 +136,8 @@ export async function onRequest(context) {
           : null
       );
     });
-
-  PSEO_SERVICES.forEach(service => {
-    PSEO_INDUSTRIES.forEach(industry => {
-      entries += buildUrl(`/solusi/${service}-untuk-${industry}.md`, CONTENT_RELEASE_DATE, 'weekly', '0.8');
-    });
-  });
-  const creatorMap = new Map();
+  // pSEO .md routes intentionally excluded from web XML sitemap (served via llms.txt/AI RAG)
+const creatorMap = new Map();
 
   creators.forEach(creator => {
     const username = String(creator.username || '').trim().toLowerCase();
@@ -186,6 +181,7 @@ export async function onRequest(context) {
     const siblings = portfoliosByCreatorId.get(portfolio.creator_id) || [];
     const slug = portfolioRouteSlug(portfolio, siblings);
     if (!username || !slug) return;
+    if (/-showcase-layanan(?:$|-)/i.test(slug) || /--[a-f0-9]{6,}$/i.test(slug)) return;
     entries += buildUrl(
       `/${encodeURIComponent(username)}/portfolio/${encodeURIComponent(slug)}`,
       dateOnly(portfolio.created_at),
