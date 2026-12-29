@@ -1,5 +1,5 @@
 import { onRequest as markdownOnRequest } from './api/markdown.js';
-import { getPublishedArticles, getPublishedArticleBySlug } from './_lib/blog-store.js';
+import { getPublishedArticles, getPublishedArticleBySlug, countWords } from './_lib/blog-store.js';
 import { normalizeDescription, renderEdgeBodyHtml } from './_lib/ssr-render.js';
 import portfolioRoute from '../portfolio-route.js';
 
@@ -202,6 +202,10 @@ async function resolveRouteSeo(pathname, env) {
           inLanguage: 'id-ID',
           author: { '@id': `${BASE_URL}/#organization` },
           publisher: { '@id': `${BASE_URL}/#organization` },
+          isPartOf: { '@id': `${BASE_URL}/balkon#blog` },
+          articleSection: article.category || 'AI & Pendidikan',
+          wordCount: countWords(article.content),
+          ...(Array.isArray(article.tags) && article.tags.length ? { keywords: article.tags.join(', ') } : {}),
           keywords: Array.isArray(article.tags) ? article.tags.join(', ') : undefined
         },
         buildBreadcrumb([
@@ -418,7 +422,7 @@ export async function onRequest(context) {
     const assetRes = await env.ASSETS.fetch(new Request(targetUrl.toString(), { method: 'GET', redirect: 'follow' }));
     const headers = new Headers(assetRes.headers);
     if (PRIVATE_ROUTE_RE.test(pathname)) {
-      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     } else if (assetRes.ok) {
       headers.set('Link', `<${BASE_URL}${pathname.toLowerCase()}>; rel="canonical"`);
     }
@@ -439,7 +443,7 @@ export async function onRequest(context) {
 
   if (PRIVATE_ROUTE_RE.test(pathname)) {
     const headers = new Headers(response.headers);
-    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     return new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') return response;
@@ -450,7 +454,7 @@ export async function onRequest(context) {
     const links = [`<${seo.canonical}>; rel="canonical"`];
     if (seo.alternateMd) links.push(`<${seo.alternateMd}>; rel="alternate"; type="text/markdown"`);
     headers.set('Link', links.join(', '));
-    if (/^\/[^/]+\/portfolio\/.*(?:-showcase-layanan(?:$|-)|--[a-f0-9]{6,}$)/i.test(pathname) || pathname.includes('*')) {
+    if (/^\/[^/]+\/portfolio\/.*(?:-showcase-layanan(?:$|-)|--[a-f0-9]{6,}$|nama-karya-yang-langsung-jelas)/i.test(pathname) || pathname.includes('*')) {
       headers.set('X-Robots-Tag', 'noindex, follow');
     }
     const wrapped = new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
