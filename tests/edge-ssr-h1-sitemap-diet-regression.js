@@ -3,7 +3,8 @@ const fs = require('fs');
 const assert = require('node:assert/strict');
 
 const ssr = fs.readFileSync('functions/_lib/ssr-render.js', 'utf8');
-assert.ok(ssr.includes('<h1>Studihome'), 'Home Edge SSR wajib menyertakan H1');
+assert.ok(ssr.includes('<h1 class="sh-ssr-h1">Studihome'), 'Home Edge SSR wajib menyertakan H1 bervisual hero');
+assert.ok(ssr.includes('sh-ssr-hero') && ssr.includes('sh-ssr-card'), 'Edge SSR wajib memakai visual branded hero & 3D card agar tidak muncul teks polos saat refresh');
 assert.ok(ssr.includes('data-edge-ssr="true"'), 'Edge SSR container wajib bertanda semantik');
 assert.ok(ssr.includes('normalizeDescription'), 'Helper normalisasi meta description 145-160 karakter wajib ada');
 
