@@ -1,5 +1,6 @@
 import { onRequest as markdownOnRequest } from './api/markdown.js';
-import { getPublishedArticleBySlug } from './_lib/blog-store.js';
+import { getPublishedArticles, getPublishedArticleBySlug } from './_lib/blog-store.js';
+import { normalizeDescription, renderEdgeBodyHtml } from './_lib/ssr-render.js';
 import portfolioRoute from '../portfolio-route.js';
 
 const { routeSlug: portfolioRouteSlug } = portfolioRoute;
@@ -172,9 +173,12 @@ async function resolveRouteSeo(pathname, env) {
         { name: s.crumb, url: canonical }
       ]));
     }
+    const edgeArticles = (lowerPath === '/' || lowerPath === '/balkon') ? await getPublishedArticles(env) : [];
+    const kind = lowerPath === '/' ? 'home' : (lowerPath === '/balkon' ? 'balkon-index' : 'static');
     return {
-      canonical, title: s.title, description: s.description, ogType: 'website',
+      canonical, title: s.title, description: normalizeDescription(s.description), ogType: 'website',
       image: DEFAULT_IMAGE, alternateMd: null,
+      bodyHtml: renderEdgeBodyHtml(kind, { seo: s, canonical, articles: edgeArticles }),
       schema: graph.length ? { '@context': 'https://schema.org', '@graph': graph } : null
     };
   }
@@ -212,8 +216,10 @@ async function resolveRouteSeo(pathname, env) {
       }
       return {
         canonical, title: `${article.title} | Balkon Studihome`,
-        description: article.excerpt || article.title, ogType: 'article',
-        image: img, alternateMd, schema: { '@context': 'https://schema.org', '@graph': graph }
+        description: normalizeDescription(article.excerpt || article.title), ogType: 'article',
+        image: img, alternateMd,
+        bodyHtml: renderEdgeBodyHtml('balkon-article', { article, canonical }),
+        schema: { '@context': 'https://schema.org', '@graph': graph }
       };
     }
     return { canonical, ogType: 'article', alternateMd, schema: null };
@@ -251,7 +257,8 @@ async function resolveRouteSeo(pathname, env) {
           seo = {
             canonical,
             title: `${matched.title} — ${creator.display_name || username} | Studio AI Studihome`,
-            description: desc, ogType: 'article', image: img, alternateMd: `${canonical}.md`,
+            description: normalizeDescription(desc), ogType: 'article', image: img, alternateMd: `${canonical}.md`,
+            bodyHtml: renderEdgeBodyHtml('portfolio', { creator, portfolio: matched, username, canonical }),
             schema: {
               '@context': 'https://schema.org',
               '@graph': [
@@ -292,7 +299,8 @@ async function resolveRouteSeo(pathname, env) {
       const img = /^https?:\/\//i.test(creator.avatar_url || '') ? creator.avatar_url : DEFAULT_IMAGE;
       return {
         canonical, title: `${displayName} (@${slug}) | Studio AI Studihome`,
-        description: desc, ogType: 'profile', image: img, alternateMd: `${canonical}.md`,
+        description: normalizeDescription(desc), ogType: 'profile', image: img, alternateMd: `${canonical}.md`,
+        bodyHtml: renderEdgeBodyHtml('creator', { creator, slug, canonical }),
         schema: {
           '@context': 'https://schema.org',
           '@graph': [
@@ -354,6 +362,11 @@ function applyEdgeSeoRewriter(response, seo) {
             el.append(`\n<script id="edge-route-schema" type="application/ld+json">${safeJsonLd(seo.schema)}<\/script>`, { html: true });
           }
         }
+      });
+    }
+    if (seo.bodyHtml) {
+      rewriter = rewriter.on('main#main-content', {
+        element(el) { el.setInnerContent(seo.bodyHtml, { html: true }); }
       });
     }
     return rewriter.transform(response);
@@ -437,6 +450,9 @@ export async function onRequest(context) {
     const links = [`<${seo.canonical}>; rel="canonical"`];
     if (seo.alternateMd) links.push(`<${seo.alternateMd}>; rel="alternate"; type="text/markdown"`);
     headers.set('Link', links.join(', '));
+    if (/^\/[^/]+\/portfolio\/.*(?:-showcase-layanan(?:$|-)|--[a-f0-9]{6,}$)/i.test(pathname) || pathname.includes('*')) {
+      headers.set('X-Robots-Tag', 'noindex, follow');
+    }
     const wrapped = new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
     return request.method === 'HEAD' ? wrapped : applyEdgeSeoRewriter(wrapped, seo);
   } catch {
