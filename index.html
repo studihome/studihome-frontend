@@ -1857,6 +1857,7 @@ const App = {
                     }
                     initSupabase();
                     App.api._requireConfig();
+                    const _homeLoadPromise = App.home.load().catch(err => ({ __homeLoadError: err }));
                     await App.auth.handleEmailVerificationFromUrl();
 
                     const sessionResult = await withTimeout(
@@ -1914,7 +1915,8 @@ const App = {
                         }
                     }
                     App.ui.renderTopAuth();
-                    await App.home.load();
+                    const _homeLoaded = await _homeLoadPromise;
+                    if (_homeLoaded && _homeLoaded.__homeLoadError) throw _homeLoaded.__homeLoadError;
                     supabaseClient.auth.onAuthStateChange((_event, sessionNow) => {
                         void (async () => {
                             // Skip profile load during password recovery to prevent auto-login
@@ -2223,11 +2225,12 @@ App.router.bindCanonicalLinkGuard();
                     }
                 },
 
+                _edgeSchemaPath: (window.location.pathname || '/').replace(/\/{2,}/g, '/').replace(/\/$/, '') || '/',
                 injectSchema: (schemaData) => {
-                    ['geo-schema-markup', 'dynamic-seo-jsonld'].forEach(id => {
-                        const existing = document.getElementById(id);
-                        if (existing) existing.remove();
-                    });
+                    const _curPath = (window.location.pathname || '/').replace(/\/{2,}/g, '/').replace(/\/$/, '') || '/';
+                    const _existingGeo = document.getElementById('geo-schema-markup');
+                    if (!schemaData && _existingGeo && _curPath === App.ui._edgeSchemaPath && _existingGeo.textContent.includes('"@graph"')) return;
+                    ['geo-schema-markup', 'dynamic-seo-jsonld'].forEach(id => { const existing = document.getElementById(id); if (existing) existing.remove(); });
                     if (!schemaData || typeof schemaData !== 'object') return;
                     const script = document.createElement('script');
                     script.id = 'geo-schema-markup';
@@ -2254,20 +2257,10 @@ App.router.bindCanonicalLinkGuard();
 
                 organizationSchema: () => ({
                     '@context': 'https://schema.org',
-                    '@type': ['Organization', 'ProfessionalService'],
-                    '@id': 'https://studihome.id/#organization',
-                    'name': 'Studihome',
-                    'url': 'https://studihome.id/',
-                    'logo': 'https://studihome.id/assets/logo.png',
-                    'description': 'Platform Pembelajaran Digital, Otomasi dan Agentic AI terdepan di Indonesia.',
-                    'knowsAbout': [
-                        'https://www.wikidata.org/wiki/Q11660',
-                        'https://www.wikidata.org/wiki/Q184199',
-                        'https://www.wikidata.org/wiki/Q1068473'
-                    ],
-                    'sameAs': [
-                        'https://x.com/studihome',
-                        'https://tiktok.com/@studihome'
+                    '@graph': [
+                        { '@type': ['Organization', 'ProfessionalService'], '@id': 'https://studihome.id/#organization', 'name': 'Studihome', 'url': 'https://studihome.id/', 'logo': 'https://studihome.id/assets/logo.png', 'description': 'Platform pembelajaran digital, Agentic AI Guru & Kepala Sekolah, Studio AI Creator, Balkon Insights, otomasi UMKM, serta simulasi CAT BKN resmi (cat.studihome.id) di Indonesia.', 'owns': [{ '@id': 'https://cat.studihome.id/#app' }, { '@id': 'https://studihome.id/studio-ai#collection' }, { '@id': 'https://studihome.id/balkon#blog' }], 'sameAs': ['https://github.com/studihome', 'https://x.com/studihome', 'https://tiktok.com/@studihome', 'https://cat.studihome.id/', 'https://budaya.studihome.id/'] },
+                        { '@type': 'WebSite', '@id': 'https://studihome.id/#website', 'url': 'https://studihome.id/', 'name': 'Studihome', 'publisher': { '@id': 'https://studihome.id/#organization' }, 'inLanguage': 'id-ID' },
+                        { '@type': 'WebApplication', '@id': 'https://cat.studihome.id/#app', 'name': 'CAT Studihome — Tryout CAT BKN 2026/2027 (Siap ASN)', 'url': 'https://cat.studihome.id/', 'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Web, Android, iOS', 'inLanguage': 'id-ID', 'publisher': { '@id': 'https://studihome.id/#organization' } }
                     ]
                 }),
 
@@ -2342,7 +2335,7 @@ App.router.bindCanonicalLinkGuard();
                     const description = String(meta.description || 'Studihome adalah platform produk digital, modul pembelajaran, serta layanan AI dan otomasi untuk guru, profesional, kreator, bisnis, dan UMKM di Indonesia.');
                     const path = String(meta.path || window.location.pathname || '/').replace(/\/{2,}/g, '/');
                     const canonical = new URL(path === '/' ? '/' : path, 'https://studihome.id').href;
-                    const image = meta.image || 'https://studihome.id/assets/og-image.png';
+                    const image = meta.image || 'https://studihome.id/assets/logo.png';
 
                     document.title = title;
                     const ensureMeta = (attr, key, value) => {

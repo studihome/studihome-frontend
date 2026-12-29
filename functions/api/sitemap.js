@@ -158,6 +158,7 @@ const creatorMap = new Map();
   categories.forEach(category => {
     const slug = String(category.slug || '').trim().toLowerCase();
     if (!slug) return;
+    if (!/^(ai-|kursus-ai|jasa-ai|ai-untuk-)/i.test(slug)) return;
 
     const categoryPath = `/${slug}`;
     if (staticRootPaths.has(categoryPath)) {
@@ -181,7 +182,7 @@ const creatorMap = new Map();
     const siblings = portfoliosByCreatorId.get(portfolio.creator_id) || [];
     const slug = portfolioRouteSlug(portfolio, siblings);
     if (!username || !slug) return;
-    if (/-showcase-layanan(?:$|-)/i.test(slug) || /--[a-f0-9]{6,}$/i.test(slug)) return;
+    if (/-showcase-layanan(?:$|-)/i.test(slug) || /--[a-f0-9]{6,}$/i.test(slug) || /nama-karya-yang-langsung-jelas/i.test(slug)) return;
     entries += buildUrl(
       `/${encodeURIComponent(username)}/portfolio/${encodeURIComponent(slug)}`,
       dateOnly(portfolio.created_at),
