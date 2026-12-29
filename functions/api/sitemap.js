@@ -137,8 +137,7 @@ export async function onRequest(context) {
       );
     });
   // pSEO .md routes intentionally excluded from web XML sitemap (served via llms.txt/AI RAG)
-});
-  const creatorMap = new Map();
+const creatorMap = new Map();
 
   creators.forEach(creator => {
     const username = String(creator.username || '').trim().toLowerCase();
