@@ -10,9 +10,9 @@ const required = [
   'halo@studihome.id',
   'https://www.tiktok.com/@studihome',
   'https://www.youtube.com/@studihome_id',
-  'https://www.instagram.com/studihomeid',
-  'https://www.threads.net/@studihomeid',
-  'https://www.facebook.com/studihomeid',
+  'https://www.instagram.com/studihomeid/',
+  'https://www.threads.com/@studihome_id/',
+  'https://www.facebook.com/profile.php?id=61575751790041',
   waLink
 ];
 
