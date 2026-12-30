@@ -1408,7 +1408,7 @@
       @media(min-width:768px){.sh-ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(min-width:1024px){.sh-ft-grid{grid-template-columns:1.55fr 1fr 1fr 1fr;gap:36px}}
       .sh-ft-brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-      .sh-ft-meta{margin-top:12px;font-size:12px;line-height:1.65;color:#cbd5e1;max-width:34ch}
+      .sh-ft-meta{margin-top:12px;font-size:12px;line-height:1.6;color:#cbd5e1;white-space:nowrap}
       .sh-ft-meta strong{color:#fff;font-weight:800}
       .sh-ft-email{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:600;color:#dbeafe;text-decoration:none;transition:color .18s ease}
       .sh-ft-email:hover{color:#FACC15}
@@ -1416,9 +1416,16 @@
       .sh-ft-soc{width:34px;height:34px;border-radius:9999px;background:#fff;color:#0f172a;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;box-shadow:0 4px 12px rgba(2,6,23,.22)}
       .sh-ft-soc svg{width:15px;height:15px;display:block;fill:currentColor}
       .sh-ft-soc:hover{transform:translateY(-2px);background:#FACC15;color:#0f172a;box-shadow:0 8px 18px rgba(250,204,21,.28)}
-      .sh-ft-wa-note{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 13px;border-radius:9999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f8fafc;font-size:11px;font-weight:700;text-decoration:none;transition:all .18s ease}
-      .sh-ft-wa-note svg{width:14px;height:14px;fill:currentColor;color:#FACC15}
-      .sh-ft-wa-note:hover{background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.45);color:#fff}
+      .sh-flt-dock{position:fixed;right:20px;bottom:22px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+      @media(max-width:767px){.sh-flt-dock{right:14px;bottom:76px}}
+      .sh-flt-top{width:44px;height:44px;border-radius:9999px;border:1px solid rgba(191,219,254,.28);background:linear-gradient(135deg,#151c75,#3f48bf);color:#FACC15;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(9,15,61,.26);opacity:.78;transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease}
+      .sh-flt-top.is-visible{opacity:1}
+      .sh-flt-top:hover,.sh-flt-top:focus-visible{transform:translateY(-2px);opacity:1;box-shadow:0 12px 26px rgba(21,28,117,.36);outline:none}
+      .sh-flt-wa{height:44px;min-width:44px;max-width:44px;padding:0 13px;border-radius:9999px;background:linear-gradient(135deg,#090f3d,#151c75);border:1px solid rgba(250,204,21,.48);color:#f8fafc;display:inline-flex;align-items:center;overflow:hidden;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px rgba(9,15,61,.3);transition:max-width .28s cubic-bezier(.22,.9,.3,1),padding .24s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+      .sh-flt-wa svg{width:18px;height:18px;flex-shrink:0;fill:currentColor;color:#FACC15}
+      .sh-flt-wa-label{font-size:12px;font-weight:800;letter-spacing:.01em;opacity:0;max-width:0;margin-left:0;overflow:hidden;transition:max-width .28s cubic-bezier(.22,.9,.3,1),opacity .2s ease,margin-left .24s ease}
+      .sh-flt-wa:hover,.sh-flt-wa:focus-visible{max-width:236px;padding:0 16px 0 13px;background:linear-gradient(135deg,#151c75,#212c96);border-color:rgba(250,204,21,.82);box-shadow:0 14px 30px rgba(21,28,117,.4);outline:none}
+      .sh-flt-wa:hover .sh-flt-wa-label,.sh-flt-wa:focus-visible .sh-flt-wa-label{opacity:1;max-width:176px;margin-left:8px}
       .sh-ft-col-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd;margin-bottom:14px}
       .sh-ft-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
       .sh-ft-link{font-size:12.5px;font-weight:500;color:#e2e8f0;text-decoration:none;transition:color .18s ease}
@@ -1437,10 +1444,7 @@
               <span class="text-[#FACC15] font-black text-2xl leading-none">✦</span>
               <span class="font-black text-xl tracking-tight text-white">Studihome</span>
             </a>
-            <p class="sh-ft-meta">
-              <strong>PT. Studihome</strong><br>
-              NIB. 0802220000648 · Jawa Timur, Indonesia
-            </p>
+            <p class="sh-ft-meta"><strong>PT. Studihome ID.</strong> Jawa Timur, Indonesia</p>
             <a href="mailto:halo@studihome.id" class="sh-ft-email">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
               halo@studihome.id
@@ -1453,10 +1457,6 @@
               <a class="sh-ft-soc" href="https://www.facebook.com/profile.php?id=61575751790041" target="_blank" rel="noopener noreferrer" aria-label="Facebook Studihome ID" title="Facebook Studihome ID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a>
               <a class="sh-ft-soc" href="https://wa.me/6285111581115?text=Halo%20Studihome%2C%20mohon%20informasi%20layanan.%20Terima%20kasih." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Studihome" title="WhatsApp Studihome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.88 1.64 5.51L2 22l4.64-1.6A10.02 10.02 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.42-5.21-4.63-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.36 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.69-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/></svg></a>
             </div>
-            <a class="sh-ft-wa-note" href="https://wa.me/6285111581115?text=Halo%20Studihome%2C%20mohon%20informasi%20layanan.%20Terima%20kasih." target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.88 1.64 5.51L2 22l4.64-1.6A10.02 10.02 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2z"/></svg>
-              Chat Bantuan WhatsApp
-            </a>
           </div>
           <nav aria-label="Ekosistem Studihome">
             <div class="sh-ft-col-title">Ekosistem</div>
@@ -1468,12 +1468,14 @@
               <li><a href="/ai-untuk-umkm" class="sh-ft-link">AI untuk UMKM</a></li>
             </ul>
           </nav>
-          <nav aria-label="Ekosistem CAT ASN Studihome">
-            <div class="sh-ft-col-title">Siap ASN — CAT</div>
+          <nav aria-label="Sedang Tren di Studihome">
+            <div class="sh-ft-col-title">Sedang Tren</div>
             <ul class="sh-ft-list">
               <li><a href="https://cat.studihome.id" class="sh-ft-link">Tryout CAT BKN 2026/2027</a></li>
               <li><a href="https://cat.studihome.id/kisi-kisi" class="sh-ft-link">Kisi-Kisi 674/2026 &amp; 406/2026</a></li>
               <li><a href="https://cat.studihome.id/soal" class="sh-ft-link">Bank Soal CAT BKN 2027</a></li>
+              <li><a href="/balkon/panduan-agentic-ai-guru-modul-ajar-pembelajaran-mendalam-rpm-2026" class="sh-ft-link">Agentic AI Guru &amp; RPM 2026</a></li>
+              <li><a href="/balkon/contoh-soal-pppk-2026-2027-sjt-pedagogik-guru-manajerial-wawancara" class="sh-ft-link">Contoh Soal PPPK 2026/2027</a></li>
             </ul>
           </nav>
           <nav aria-label="Perusahaan dan Bantuan">
@@ -1488,7 +1490,7 @@
           </nav>
         </div>
         <div class="sh-ft-bottom">
-          <div>Copyright &copy; 2026 PT. Studihome · NIB. 0802220000648 · Jawa Timur, Indonesia. All Rights Reserved.</div>
+          <div>Copyright &copy; 2026 PT. Studihome ID · All Rights Reserved.</div>
           <div class="sh-ft-legal-nav">
             <a href="/privasi">Privasi</a>
             <a href="/ketentuan">Ketentuan</a>
@@ -1497,6 +1499,18 @@
         </div>
       </div>
     </footer>
+    <div id="sh-float-dock" class="sh-flt-dock" aria-label="Aksi Cepat Studihome">
+      <button id="sh-scroll-top-btn" type="button" class="sh-flt-top" aria-label="Kembali ke atas" title="Kembali ke atas" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+      <a class="sh-flt-wa" href="https://wa.me/6285111581115?text=Halo%20Studihome%2C%20mohon%20informasi%20layanan.%20Terima%20kasih." target="_blank" rel="noopener noreferrer" aria-label="Chat Bantuan WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.88 1.64 5.51L2 22l4.64-1.6A10.02 10.02 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.42-5.21-4.63-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.36 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.69-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+        <span class="sh-flt-wa-label">Chat Bantuan WhatsApp</span>
+      </a>
+    </div>
+    <script>
+      (function(){var b=document.getElementById('sh-scroll-top-btn');if(!b)return;var s=function(){b.classList.toggle('is-visible',window.scrollY>120);};window.addEventListener('scroll',s,{passive:true});s();})();
+    </script>
 
     <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <div class="card-3d w-full max-w-md p-5 sm:p-7 rounded-3xl relative bg-white my-auto">

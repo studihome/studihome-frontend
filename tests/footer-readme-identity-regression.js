@@ -3,10 +3,7 @@ const fs = require('fs');
 const assert = require('node:assert/strict');
 
 const waLink = 'https://wa.me/6285111581115?text=Halo%20Studihome%2C%20mohon%20informasi%20layanan.%20Terima%20kasih.';
-const required = [
-  'PT. Studihome',
-  '0802220000648',
-  'Jawa Timur, Indonesia',
+const sharedSocials = [
   'halo@studihome.id',
   'https://www.tiktok.com/@studihome',
   'https://www.youtube.com/@studihome_id',
@@ -16,16 +13,27 @@ const required = [
   waLink
 ];
 
-for (const file of ['README.md', 'index.html']) {
-  const content = fs.readFileSync(file, 'utf8');
-  for (const token of required) {
-    assert.ok(content.includes(token), `${file} wajib memuat: ${token}`);
-  }
+const readme = fs.readFileSync('README.md', 'utf8');
+for (const t of ['PT. Studihome', '0802220000648', 'Jawa Timur, Indonesia', ...sharedSocials]) {
+  assert.ok(readme.includes(t), `README.md wajib memuat: ${t}`);
 }
 
 const html = fs.readFileSync('index.html', 'utf8');
-for (const guard of ['class="site-footer', 'href="/privasi"', 'href="/ketentuan"', 'window.StudihomePWA', 'https://cat.studihome.id', 'sh-ft-grid', 'sh-ft-bottom']) {
-  assert.ok(html.includes(guard), `Footer index.html kekurangan kontrak: ${guard}`);
+for (const t of [
+  '<strong>PT. Studihome ID.</strong> Jawa Timur, Indonesia',
+  'Copyright &copy; 2026 PT. Studihome ID · All Rights Reserved.',
+  '<div class="sh-ft-col-title">Sedang Tren</div>',
+  '/balkon/panduan-agentic-ai-guru-modul-ajar-pembelajaran-mendalam-rpm-2026',
+  '/balkon/contoh-soal-pppk-2026-2027-sjt-pedagogik-guru-manajerial-wawancara',
+  'id="sh-float-dock"',
+  'id="sh-scroll-top-btn"',
+  'class="sh-flt-wa"',
+  'Chat Bantuan WhatsApp',
+  'class="site-footer', 'href="/privasi"', 'href="/ketentuan"', 'window.StudihomePWA',
+  'https://cat.studihome.id', ...sharedSocials
+]) {
+  assert.ok(html.includes(t), `index.html wajib memuat: ${t}`);
 }
+assert.ok(!html.includes('class="sh-ft-wa-note"'), 'Tombol kapsul statis lama harus dipindah ke floating dock');
 
-console.log('Footer redesign & README corporate identity regression: PASS');
+console.log('Footer polish, Sedang Tren (5 items) & floating expandable WA dock regression: PASS');
