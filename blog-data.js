@@ -1271,29 +1271,59 @@
       }
     }
 
+    function notifySync(msg, tone, statusEl) {
+      if (statusEl) {
+        statusEl.textContent = msg;
+        statusEl.className = 'text-[10px] font-semibold ' + (
+          tone === 'error' ? 'text-red-600' :
+          tone === 'success' ? 'text-emerald-700' : 'text-[#151c75]'
+        );
+      }
+      if (window.App?.ui?.toast) {
+        window.App.ui.toast(msg, tone || 'info');
+      }
+    }
+
     async function syncLocalToCloud(btn) {
-      const db = window.supabaseClient;
-      if (!db) {
-        window.App?.ui?.toast?.('Koneksi Supabase belum siap.', 'error');
-        return;
-      }
-      const token = await getAdminToken();
-      if (!token) {
-        window.App?.ui?.toast?.('Sesi Admin habis. Silakan login ulang dulu di perangkat ini.', 'error');
-        return;
-      }
+      const statusEl = document.getElementById('blog-sync-status');
       const origLabel = btn ? btn.innerHTML : '';
-      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyinkronkan...'; }
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyinkronkan...';
+      }
+      notifySync('Memeriksa sesi & artikel lokal...', 'info', statusEl);
+
+      const withTimeout = (promise, ms, label) => Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error(label || 'Timeout')), ms))
+      ]);
+
       try {
-        const { data: cloudRows, error } = await db.from('blog_articles').select('id,slug,updated_at,image').limit(300);
-        if (error) throw new Error(error.message);
-        const cloudById = new Map((cloudRows || []).map(r => [String(r.id), r]));
-        const cloudBySlug = new Map((cloudRows || []).map(r => [String(r.slug).toLowerCase(), r]));
+        const db = window.supabaseClient;
+        if (!db) {
+          notifySync('Koneksi Supabase belum siap. Muat ulang halaman lalu coba lagi.', 'error', statusEl);
+          return;
+        }
+        const sessionRes = await withTimeout(db.auth.getSession(), 8000, 'Timeout memeriksa sesi Admin');
+        const token = sessionRes?.data?.session?.access_token || null;
+        if (!token) {
+          notifySync('Sesi Admin habis/belum login di HP. Login ulang lalu klik lagi.', 'error', statusEl);
+          return;
+        }
+
+        const cloudRes = await withTimeout(
+          db.from('blog_articles').select('id,slug,updated_at,image').limit(300),
+          10000,
+          'Timeout membaca data Cloud'
+        );
+        if (cloudRes?.error) throw new Error(cloudRes.error.message);
+
+        const cloudRows = cloudRes?.data || [];
+        const cloudById = new Map(cloudRows.map(r => [String(r.id), r]));
+        const cloudBySlug = new Map(cloudRows.map(r => [String(r.slug).toLowerCase(), r]));
         const localAll = dedupeArticles(api.getAll());
         const pending = localAll.filter(a => {
-          const byId = cloudById.get(String(a.id));
-          const bySlug = cloudBySlug.get(slugify(a.slug || a.title));
-          const existing = byId || bySlug;
+          const existing = cloudById.get(String(a.id)) || cloudBySlug.get(slugify(a.slug || a.title));
           if (!existing) return true;
           if (isGoogleMediaUrl(a.image) || isGoogleMediaUrl(existing.image)) return true;
           return new Date(a.updatedAt || 0).getTime() > (new Date(existing.updated_at || 0).getTime() + 5000);
@@ -1301,30 +1331,33 @@
 
         if (!pending.length) {
           await hydrateFromSupabase();
-          window.App?.ui?.toast?.('Semua artikel lokal sudah sinkron dengan Cloud Supabase.', 'success');
+          notifySync('Semua artikel lokal sudah sinkron dengan Cloud.', 'success', statusEl);
           return;
         }
 
         let synced = 0;
         let lastErr = '';
         for (const art of pending) {
-          const res = await syncAndAutoPush(art, { silent: true });
-          if (res.ok) synced++; else lastErr = res.reason || lastErr;
+          const res = await withTimeout(syncAndAutoPush(art, { silent: true }), 15000, 'Timeout sinkron artikel');
+          if (res?.ok) synced++; else lastErr = res?.reason || lastErr;
         }
         await hydrateFromSupabase();
         refreshAdminBlogListDom();
+
         if (synced > 0) {
-          window.App?.ui?.toast?.(synced + ' artikel lokal berhasil didorong ke Cloud & tayang di semua perangkat!', 'success');
+          notifySync(synced + ' artikel lokal berhasil disinkronkan ke Cloud.', 'success', statusEl);
         } else {
-          window.App?.ui?.toast?.('Gagal menyinkronkan artikel lokal: ' + (lastErr || 'Periksa sesi Admin.'), 'error');
+          notifySync('Gagal sinkron: ' + (lastErr || 'Periksa hak akses Admin / RLS.'), 'error', statusEl);
         }
       } catch (err) {
-        window.App?.ui?.toast?.('Error sinkronisasi Cloud: ' + (err?.message || 'Coba lagi.'), 'error');
+        notifySync('Error sinkron Cloud: ' + (err?.message || 'Coba lagi.'), 'error', statusEl);
       } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origLabel;
+        }
       }
     }
-
     const origSave = api.save.bind(api);
     api.save = function (article) {
       const result = origSave(article);
