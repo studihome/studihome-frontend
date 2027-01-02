@@ -23,8 +23,8 @@
    ============================================================ */
 'use strict';
 
-const SHELL_CACHE   = 'studihome-shell-v10';
-const RUNTIME_CACHE = 'studihome-runtime-v3';
+const SHELL_CACHE   = 'studihome-shell-v11';
+const RUNTIME_CACHE = 'studihome-runtime-v4';
 const RUNTIME_MAX   = 80;
 
 /* App shell — precached at install (tolerantly, one by one).

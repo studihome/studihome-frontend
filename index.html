@@ -8438,7 +8438,7 @@ renderStudioAiControl: async () => {
         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#151c75] transition-transform duration-200 group-open:rotate-180" aria-hidden="true"><i class="fa-solid fa-chevron-down text-[10px]"></i></span>
     </summary>
     <div class="space-y-3 border-t border-blue-100/60 px-4 pb-5 pt-4 sm:px-5">
-        <div class="flex items-center justify-end"><button onclick="App.admin.openBlogArticleForm()" class="btn-brand-gradient px-3 py-1.5 rounded-xl text-xs font-bold">+ Tambah Artikel</button></div>
+        <div class="flex flex-wrap items-center justify-end gap-2"><button type="button" onclick="App.blog && App.blog.syncLocalToCloud(this)" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-blue-200 bg-blue-50 text-[#151c75] hover:bg-blue-100 transition"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Sinkronkan Lokal → Cloud</button><button onclick="App.admin.openBlogArticleForm()" class="btn-brand-gradient px-3 py-1.5 rounded-xl text-xs font-bold">+ Tambah Artikel</button></div>
                                         <div id="blog-article-form-box" class="hidden card-3d p-3.5 rounded-xl space-y-2.5 bg-white">
                                             <input type="hidden" id="blog-article-id" value="">
                                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -8464,8 +8464,15 @@ renderStudioAiControl: async () => {
                                                 <output id="blog-tag-preview" class="block mt-1 text-[10px] font-medium text-[#151c75]" aria-live="polite"></output>
                                             </div>
                                             <div>
-                                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Gambar URL (opsional)</label>
-                                                <input type="text" id="blog-article-image" placeholder="https://..." class="w-full card-3d px-3 py-2 rounded-xl text-xs bg-white font-mono">
+                                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Gambar Artikel (Upload WebP / Link URL / Google Drive &amp; Google Foto)</label>
+                                                <input type="text" id="blog-article-image" placeholder="https://... atau tempel link Google Drive / Google Foto" class="w-full card-3d px-3 py-2 rounded-xl text-xs bg-white font-mono" oninput="App.blog && App.blog.updateImagePreview()" onblur="App.blog && App.blog.updateImagePreview()">
+                                                <div class="mt-2 flex flex-wrap items-center gap-2">
+                                                    <input type="file" id="blog-article-image-file" accept="image/*" class="hidden" onchange="App.blog && App.blog.uploadImageFile(this)">
+                                                    <button type="button" onclick="document.getElementById('blog-article-image-file').click()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border border-blue-200 bg-blue-50 text-[#151c75] hover:bg-blue-100 transition"><i class="fa-solid fa-upload mr-1"></i> Upload Gambar (Auto WebP)</button>
+                                                    <button type="button" id="blog-image-import-btn" onclick="App.blog && App.blog.importImageFromInput(this)" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100 transition"><i class="fa-solid fa-cloud-arrow-down mr-1"></i> Impor Link Drive / Google Foto</button>
+                                                </div>
+                                                <p id="blog-image-media-status" class="mt-1 text-[10px] font-medium text-slate-500">Pilih gambar dari HP/PC (otomatis dikompres WebP) atau tempel link publik Google Drive / Google Foto.</p>
+                                                <div id="blog-image-preview-wrap" class="hidden mt-2"><img id="blog-image-preview-img" alt="Pratinjau gambar artikel" class="h-28 w-auto rounded-xl border border-slate-200 object-cover"></div>
                                             </div>
                                             <div>
                                                 <label class="block text-[10px] font-bold text-slate-600 mb-1">Deskripsi Singkat (excerpt)</label>
@@ -11430,7 +11437,7 @@ window.StudihomeProductionPilotSimulation = {
 <!-- ADMIN UNDER CONSTRUCTION PANEL -->
 <script src="/under-construction-gudang.js?v=7"></script>
 <!-- BLOG SYSTEM -->
-<script src="/blog-data.js?v=40"></script>
+<script src="/blog-data.js?v=41"></script>
 <script src="/featured-post-slider.js?v=14"></script>
 <!-- SOCIAL PROOF WIDGET (live toast notifications) -->
 <script src="/social-proof-widget.js?v=15"></script>
