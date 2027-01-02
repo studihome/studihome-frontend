@@ -430,6 +430,8 @@
       ],
       "@id": "https://studihome.id/#organization",
       "name": "Studihome",
+      "legalName": "PT. Studihome ID",
+      "email": "mailto:halo@studihome.id",
       "url": "https://studihome.id/",
       "logo": "https://studihome.id/assets/logo.png",
       "description": "Platform pembelajaran digital, produk AI, Studio AI Creator, Balkon Insights, otomasi bisnis, serta simulasi CAT BKN standar resmi (cat.studihome.id) di Indonesia.",
@@ -458,9 +460,15 @@
         }
       ],
       "sameAs": [
+        "https://github.com/studihome",
+        "https://www.tiktok.com/@studihome",
+        "https://www.youtube.com/@studihome_id",
+        "https://www.instagram.com/studihomeid/",
+        "https://www.threads.com/@studihome_id/",
+        "https://www.facebook.com/profile.php?id=61575751790041",
         "https://x.com/studihome",
-        "https://tiktok.com/@studihome",
-        "https://cat.studihome.id/"
+        "https://cat.studihome.id/",
+        "https://budaya.studihome.id/"
       ]
     },
     {
@@ -2361,7 +2369,7 @@ App.router.bindCanonicalLinkGuard();
                 organizationSchema: () => ({
                     '@context': 'https://schema.org',
                     '@graph': [
-                        { '@type': ['Organization', 'ProfessionalService'], '@id': 'https://studihome.id/#organization', 'name': 'Studihome', 'url': 'https://studihome.id/', 'logo': 'https://studihome.id/assets/logo.png', 'description': 'Platform pembelajaran digital, Agentic AI Guru & Kepala Sekolah, Studio AI Creator, Balkon Insights, otomasi UMKM, serta simulasi CAT BKN resmi (cat.studihome.id) di Indonesia.', 'owns': [{ '@id': 'https://cat.studihome.id/#app' }, { '@id': 'https://studihome.id/studio-ai#collection' }, { '@id': 'https://studihome.id/balkon#blog' }], 'sameAs': ['https://github.com/studihome', 'https://x.com/studihome', 'https://tiktok.com/@studihome', 'https://cat.studihome.id/', 'https://budaya.studihome.id/'] },
+                        { '@type': ['Organization', 'ProfessionalService'], '@id': 'https://studihome.id/#organization', 'name': 'Studihome', 'legalName': 'PT. Studihome ID', 'email': 'mailto:halo@studihome.id', 'url': 'https://studihome.id/', 'logo': 'https://studihome.id/assets/logo.png', 'description': 'Platform pembelajaran digital, Agentic AI Guru & Kepala Sekolah, Studio AI Creator, Balkon Insights, otomasi UMKM, serta simulasi CAT BKN resmi (cat.studihome.id) di Indonesia.', 'owns': [{ '@id': 'https://cat.studihome.id/#app' }, { '@id': 'https://studihome.id/studio-ai#collection' }, { '@id': 'https://studihome.id/balkon#blog' }], 'sameAs': ['https://github.com/studihome', 'https://www.tiktok.com/@studihome', 'https://www.youtube.com/@studihome_id', 'https://www.instagram.com/studihomeid/', 'https://www.threads.com/@studihome_id/', 'https://www.facebook.com/profile.php?id=61575751790041', 'https://x.com/studihome', 'https://cat.studihome.id/', 'https://budaya.studihome.id/'] },
                         { '@type': 'WebSite', '@id': 'https://studihome.id/#website', 'url': 'https://studihome.id/', 'name': 'Studihome', 'publisher': { '@id': 'https://studihome.id/#organization' }, 'inLanguage': 'id-ID' },
                         { '@type': 'WebApplication', '@id': 'https://cat.studihome.id/#app', 'name': 'CAT Studihome — Tryout CAT BKN 2026/2027 (Siap ASN)', 'url': 'https://cat.studihome.id/', 'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Web, Android, iOS', 'inLanguage': 'id-ID', 'publisher': { '@id': 'https://studihome.id/#organization' } }
                     ]
