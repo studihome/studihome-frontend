@@ -9,7 +9,7 @@
 
   const STORAGE_KEY = 'studihome_blog_articles';
   const VERSION_KEY = 'studihome_blog_version';
-  const CURRENT_VERSION = 6;
+  const CURRENT_VERSION = 7;
 
   // ---- Seed articles (SEO/GEO optimized) ----
   const SEED_ARTICLES = [
@@ -239,13 +239,39 @@
     return;
   }
 
+  function normalizeTitleKey(title) {
+    return String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function dedupeArticles(list) {
+    const seedSlugs = new Set(SEED_ARTICLES.map(a => a.slug));
+    const seedIds = new Set(SEED_ARTICLES.map(a => a.id));
+    const byId = new Map(), bySlug = new Map(), byTitle = new Map();
+    const score = (a) => (seedSlugs.has(a.slug) ? 4 : 0) + (seedIds.has(a.id) ? 2 : 0) + (String(a.title || '').includes(':') ? 1 : 0);
+    const out = [];
+    for (const a of (Array.isArray(list) ? list : [])) {
+      if (!a || !a.title) continue;
+      const tKey = normalizeTitleKey(a.title);
+      const prevIdx = byId.has(a.id) ? byId.get(a.id) : (bySlug.has(a.slug) ? bySlug.get(a.slug) : (tKey && byTitle.has(tKey) ? byTitle.get(tKey) : -1));
+      if (prevIdx >= 0) {
+        if (score(a) >= score(out[prevIdx])) out[prevIdx] = a;
+        continue;
+      }
+      const idx = out.push(a) - 1;
+      if (a.id) byId.set(a.id, idx);
+      if (a.slug) bySlug.set(a.slug, idx);
+      if (tKey) byTitle.set(tKey, idx);
+    }
+    return out;
+  }
+
   // ---- Data helpers ----
   function getAll() {
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       const storedVersion = parseInt(localStorage.getItem(VERSION_KEY) || '0', 10);
       if (stored && Array.isArray(stored)) {
-        if (storedVersion >= CURRENT_VERSION) return stored;
+        if (storedVersion >= CURRENT_VERSION) return dedupeArticles(stored);
         const correctedLegacyImage = 'https://images.unsplash.com/photo-1556742049-0a67daf40955?auto=format&fit=crop&w=800&q=80';
         const seedById = new Map(SEED_ARTICLES.map(article => [article.id, article]));
         const migrated = stored.map(article => {
@@ -261,7 +287,7 @@
         });
         const existingKeys = new Set(migrated.filter(Boolean).flatMap(article => [article.id, article.slug]));
         const additions = SEED_ARTICLES.filter(article => !existingKeys.has(article.id) && !existingKeys.has(article.slug));
-        const merged = migrated.concat(additions);
+        const merged = dedupeArticles(migrated.concat(additions));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
         localStorage.setItem(VERSION_KEY, String(CURRENT_VERSION));
         return merged;
@@ -321,7 +347,7 @@
     } else {
       articles.push(article);
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dedupeArticles(articles)));
     return article;
   }
 

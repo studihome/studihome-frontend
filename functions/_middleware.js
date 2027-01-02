@@ -17,6 +17,21 @@ const STATIC_ASSET_ALIASES = new Map([
 
 const PRIVATE_ROUTE_RE = /^\/(admin|reset-password|dapur)(\/|$)/i;
 const ASSET_EXT_RE = /\.(js|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|json|xml|txt|yaml|yml|xsl|webmanifest|pdf|mp4|webm)$/i;
+const SPA_KNOWN_ROOTS = new Set(['products', 'kamar', 'dashboard', 'ruang-kerja', 'creator-studio', 'login', 'masuk', 'register', 'daftar']);
+const SPA_NOINDEX_ROOTS = new Set(['kamar', 'dashboard', 'login', 'masuk', 'register', 'daftar']);
+const CATEGORY_PREFIX_RE = /^(ai-|kursus-ai|jasa-ai|ai-untuk-)/i;
+
+function normalizeTitle(raw, suffix = ' | Studihome', maxLen = 68) {
+  const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return 'Studihome';
+  const full = suffix && !clean.toLowerCase().endsWith(suffix.toLowerCase()) ? clean + suffix : clean;
+  if (full.length <= maxLen) return full;
+  const shortSuffix = ' | Studihome';
+  const useSuffix = suffix.length > shortSuffix.length ? shortSuffix : suffix;
+  const limit = Math.max(24, maxLen - useSuffix.length);
+  const trimmed = clean.slice(0, limit).replace(/\s+\S*$/, '').replace(/[:.,–—-]+$/, '').trim();
+  return (trimmed || clean.slice(0, limit)) + useSuffix;
+}
 
 const STATIC_ROUTE_SEO = {
   '/': {
@@ -206,7 +221,6 @@ async function resolveRouteSeo(pathname, env) {
           articleSection: article.category || 'AI & Pendidikan',
           wordCount: countWords(article.content),
           ...(Array.isArray(article.tags) && article.tags.length ? { keywords: article.tags.join(', ') } : {}),
-          keywords: Array.isArray(article.tags) ? article.tags.join(', ') : undefined
         },
         buildBreadcrumb([
           { name: 'Beranda', url: `${BASE_URL}/` },
@@ -219,7 +233,7 @@ async function resolveRouteSeo(pathname, env) {
         graph.push({ '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqItems });
       }
       return {
-        canonical, title: `${article.title} | Balkon Studihome`,
+        canonical, title: normalizeTitle(article.title, ' | Balkon Studihome', 68),
         description: normalizeDescription(article.excerpt || article.title), ogType: 'article',
         image: img, alternateMd,
         bodyHtml: renderEdgeBodyHtml('balkon-article', { article, canonical }),
@@ -260,7 +274,7 @@ async function resolveRouteSeo(pathname, env) {
             : (/^https?:\/\//i.test(creator.avatar_url || '') ? creator.avatar_url : DEFAULT_IMAGE);
           seo = {
             canonical,
-            title: `${matched.title} — ${creator.display_name || username} | Studio AI Studihome`,
+            title: normalizeTitle(`${matched.title} — ${creator.display_name || username}`, ' | Studio AI', 68),
             description: normalizeDescription(desc), ogType: 'article', image: img, alternateMd: `${canonical}.md`,
             bodyHtml: renderEdgeBodyHtml('portfolio', { creator, portfolio: matched, username, canonical }),
             schema: {
@@ -302,7 +316,7 @@ async function resolveRouteSeo(pathname, env) {
       const desc = stripTags(creator.bio || `Profil dan portofolio karya AI dari ${displayName} di Studio AI Studihome.`).slice(0, 160);
       const img = /^https?:\/\//i.test(creator.avatar_url || '') ? creator.avatar_url : DEFAULT_IMAGE;
       return {
-        canonical, title: `${displayName} (@${slug}) | Studio AI Studihome`,
+        canonical, title: normalizeTitle(`${displayName} (@${slug})`, ' | Studio AI', 68),
         description: normalizeDescription(desc), ogType: 'profile', image: img, alternateMd: `${canonical}.md`,
         bodyHtml: renderEdgeBodyHtml('creator', { creator, slug, canonical }),
         schema: {
@@ -322,6 +336,24 @@ async function resolveRouteSeo(pathname, env) {
           ]
         }
       };
+    }
+    if (SPA_KNOWN_ROOTS.has(slug)) {
+      return { canonical, ogType: 'website', alternateMd: null, schema: null, noindex: SPA_NOINDEX_ROOTS.has(slug) };
+    }
+    if (CATEGORY_PREFIX_RE.test(slug)) {
+      const label = slug.replace(/-/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+      const desc = normalizeDescription(`Temukan Creator terverifikasi dan solusi ${label} untuk pendidikan, bisnis, dan UMKM di Studio AI Studihome.`);
+      return {
+        canonical, title: normalizeTitle(label, ' | Studio AI Studihome', 68),
+        description: desc, ogType: 'website', image: DEFAULT_IMAGE, alternateMd: null,
+        bodyHtml: renderEdgeBodyHtml('static', { seo: { title: `${label} — Studio AI Studihome`, description: desc }, canonical }),
+        schema: { '@context': 'https://schema.org', '@graph': [buildBreadcrumb([{ name: 'Beranda', url: `${BASE_URL}/` }, { name: 'Studio AI', url: `${BASE_URL}/studio-ai` }, { name: label, url: canonical }])] }
+      };
+    }
+    if (Array.isArray(creators)) {
+      const cats = await fetchSupabaseJson(env, `ai_categories?slug=eq.${encodeURIComponent(slug)}&select=slug&limit=1`);
+      if (Array.isArray(cats) && cats.length > 0) return { redirectTo: `${BASE_URL}/studio-ai` };
+      if (Array.isArray(cats)) return { canonical, ogType: 'website', alternateMd: null, schema: null, status: 404, noindex: true };
     }
     return { canonical, ogType: 'website', alternateMd: null, schema: null };
   }
@@ -383,6 +415,18 @@ export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const pathname = url.pathname;
+  const hostname = url.hostname.toLowerCase();
+  const isPagesDev = hostname.endsWith('.pages.dev');
+
+  // 0. Canonical host 301 redirect (www -> apex) & legacy duplicate Balkon slug
+  if ((request.method === 'GET' || request.method === 'HEAD') && !pathname.startsWith('/api/')) {
+    if (hostname === 'www.studihome.id') {
+      return Response.redirect(`${BASE_URL}${pathname}${url.search}`, 301);
+    }
+    if (/^\/balkon\/tembus-passing-grade-cpns/i.test(pathname)) {
+      return Response.redirect(`${BASE_URL}/balkon/strategi-lolos-cpns-pppk-kisi-kisi-cat-studihome`, 301);
+    }
+  }
 
   // 1. Canonical 301 redirects (/blog/* -> /balkon/* & trailing slash normalization)
   if ((request.method === 'GET' || request.method === 'HEAD') && !pathname.startsWith('/api/') && !pathname.startsWith('//')) {
@@ -421,7 +465,7 @@ export async function onRequest(context) {
     const targetUrl = new URL(assetTarget, url.origin);
     const assetRes = await env.ASSETS.fetch(new Request(targetUrl.toString(), { method: 'GET', redirect: 'follow' }));
     const headers = new Headers(assetRes.headers);
-    if (PRIVATE_ROUTE_RE.test(pathname)) {
+    if (PRIVATE_ROUTE_RE.test(pathname) || isPagesDev) {
       headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     } else if (assetRes.ok) {
       headers.set('Link', `<${BASE_URL}${pathname.toLowerCase()}>; rel="canonical"`);
@@ -450,6 +494,7 @@ export async function onRequest(context) {
 
   try {
     const seo = await resolveRouteSeo(pathname, env);
+    if (seo.redirectTo) return Response.redirect(seo.redirectTo, 301);
     const headers = new Headers(response.headers);
     const links = [`<${seo.canonical}>; rel="canonical"`];
     if (seo.alternateMd) links.push(`<${seo.alternateMd}>; rel="alternate"; type="text/markdown"`);
@@ -457,7 +502,9 @@ export async function onRequest(context) {
     if (/^\/[^/]+\/portfolio\/.*(?:-showcase-layanan(?:$|-)|--[a-f0-9]{6,}$|nama-karya-yang-langsung-jelas)/i.test(pathname) || pathname.includes('*')) {
       headers.set('X-Robots-Tag', 'noindex, follow');
     }
-    const wrapped = new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
+    if (isPagesDev) headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    else if (seo.noindex) headers.set('X-Robots-Tag', 'noindex, follow');
+    const wrapped = new Response(request.method === 'HEAD' ? null : response.body, { status: seo.status || response.status, headers });
     return request.method === 'HEAD' ? wrapped : applyEdgeSeoRewriter(wrapped, seo);
   } catch {
     return response;
