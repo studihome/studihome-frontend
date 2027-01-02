@@ -357,13 +357,17 @@
   }
 
   function slugify(text) {
-    return (text || 'article')
+    const cleaned = String(text || 'article')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
+      .replace(/[^a-z0-9\s-]/g, ' ')
       .replace(/\s+/g, '-')
       .replace(/-+/g, '-')
-      .replace(/^-|-$/g, '')
-      .substring(0, 80);
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80)
+      .replace(/-+$/g, '');
+    return cleaned || ('artikel-' + Date.now().toString(36));
   }
 
   // ---- HTML helpers ----
@@ -926,33 +930,218 @@
     if (api.__cloudSyncInstalled) return;
     api.__cloudSyncInstalled = true;
 
-    const toDbRow = (a) => ({
-      id: String(a.id),
-      slug: String(a.slug || '').trim().toLowerCase(),
-      title: String(a.title || '').trim(),
-      excerpt: String(a.excerpt || '').trim(),
-      content: String(a.content || ''),
-      image: String(a.image || '').trim(),
-      category: String(a.category || 'Tips & Tricks').trim(),
-      tags: Array.isArray(a.tags) ? a.tags : [],
-      status: a.status === 'published' ? 'published' : 'draft',
-      created_at: a.createdAt || new Date().toISOString(),
-      updated_at: new Date().toISOString()
-    });
+    const GOOGLE_MEDIA_RE = /^https:\/\/(?:drive\.google\.com|docs\.google\.com|drive\.usercontent\.google\.com|photos\.app\.goo\.gl|photos\.google\.com|lh[3-6]\.googleusercontent\.com)\//i;
 
-    const fromDbRow = (r) => ({
-      id: r.id,
-      slug: r.slug,
-      title: r.title,
-      excerpt: r.excerpt || '',
-      content: r.content || '',
-      image: r.image || '',
-      category: r.category || 'Tips & Tricks',
-      tags: Array.isArray(r.tags) ? r.tags : [],
-      status: r.status || 'published',
-      createdAt: r.created_at,
-      updatedAt: r.updated_at || r.created_at
-    });
+    function isGoogleMediaUrl(url) {
+      return GOOGLE_MEDIA_RE.test(String(url || '').trim());
+    }
+
+    function setMediaStatus(msg, tone) {
+      const el = document.getElementById('blog-image-media-status');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.className = 'mt-1 text-[10px] font-semibold ' + (
+        tone === 'error' ? 'text-red-600' :
+        tone === 'success' ? 'text-emerald-700' : 'text-[#151c75]'
+      );
+    }
+
+    function updateImagePreview() {
+      const input = document.getElementById('blog-article-image');
+      const wrap = document.getElementById('blog-image-preview-wrap');
+      const img = document.getElementById('blog-image-preview-img');
+      const importBtn = document.getElementById('blog-image-import-btn');
+      if (!input) return;
+      const val = String(input.value || '').trim();
+      const isGoogle = isGoogleMediaUrl(val);
+      if (importBtn) {
+        importBtn.classList.toggle('ring-2', isGoogle);
+        importBtn.classList.toggle('ring-amber-400', isGoogle);
+      }
+      if (isGoogle) {
+        setMediaStatus('Link Google Drive / Foto terdeteksi — klik "Impor Drive/Foto" (atau langsung Simpan) agar disimpan permanen ke server.', 'info');
+      }
+      if (wrap && img) {
+        if (val && !isGoogle) {
+          img.src = normalizeArticleImageSrc(val);
+          wrap.classList.remove('hidden');
+        } else {
+          wrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function refreshAdminBlogListDom() {
+      const listEl = document.getElementById('blog-articles-list');
+      if (!listEl || !window.App?.utils?.escapeHtml) return;
+      const items = api.getAll().slice().sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      listEl.innerHTML = items.map(a => `
+        <div class="card-3d p-2.5 rounded-xl flex items-center justify-between bg-white">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${a.status === 'published' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${a.status === 'published' ? 'Live' : 'Draft'}</span>
+            <span class="text-xs font-bold text-[#151c75] truncate">${window.App.utils.escapeHtml(a.title)}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="App.admin.editBlogArticle('${window.App.utils.escapeHtml(a.id)}')" class="text-xs text-[#151c75] font-bold hover:underline">Edit</button>
+            <button onclick="App.admin.deleteBlogArticle('${window.App.utils.escapeHtml(a.id)}')" class="text-xs text-red-500 font-bold hover:underline">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function toDbRow(a) {
+      const cleanTitle = String(a.title || '').trim();
+      const safeTitle = cleanTitle.length >= 8 ? cleanTitle : (cleanTitle + ' — Studihome').trim();
+      const safeSlug = slugify(a.slug || safeTitle);
+      return {
+        id: String(a.id),
+        slug: safeSlug,
+        title: safeTitle,
+        excerpt: String(a.excerpt || '').trim(),
+        content: String(a.content || ''),
+        image: String(a.image || '').trim(),
+        category: String(a.category || 'Tips & Tricks').trim(),
+        tags: Array.isArray(a.tags) ? a.tags : normalizeTags(a.tags),
+        status: a.status === 'published' ? 'published' : 'draft',
+        created_at: a.createdAt || new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    function fromDbRow(r) {
+      return {
+        id: r.id,
+        slug: r.slug,
+        title: r.title,
+        excerpt: r.excerpt || '',
+        content: r.content || '',
+        image: r.image || '',
+        category: r.category || 'Tips & Tricks',
+        tags: Array.isArray(r.tags) ? r.tags : [],
+        status: r.status || 'published',
+        createdAt: r.created_at,
+        updatedAt: r.updated_at || r.created_at
+      };
+    }
+
+    async function getAdminToken() {
+      const db = window.supabaseClient;
+      if (!db) return null;
+      const { data } = await db.auth.getSession();
+      return data?.session?.access_token || null;
+    }
+
+    async function importGoogleImageUrl(rawUrl, tokenOverride) {
+      const token = tokenOverride || await getAdminToken();
+      if (!token) throw new Error('Sesi Admin tidak aktif. Silakan login ulang.');
+      const res = await fetch('/api/blog-image-import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ url: String(rawUrl || '').trim() })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || ('Gagal mengimpor gambar (HTTP ' + res.status + ').'));
+      return data.url;
+    }
+
+    async function compressImageToWebp(file) {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        throw new Error('Pilih file gambar (JPG, PNG, atau WebP).');
+      }
+      if (file.size > 12 * 1024 * 1024) {
+        throw new Error('Ukuran file asal terlalu besar (maksimal 12 MB).');
+      }
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.readAsDataURL(file);
+      });
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+        el.src = dataUrl;
+      });
+      const maxWidth = 1200;
+      const scale = img.naturalWidth > maxWidth ? (maxWidth / img.naturalWidth) : 1;
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(resolve => canvas.toBlob(b => resolve(b), 'image/webp', 0.82))
+        || await new Promise(resolve => canvas.toBlob(b => resolve(b), 'image/jpeg', 0.85));
+      if (!blob) throw new Error('Gagal mengompresi gambar di browser.');
+      const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+      return { blob, mime: blob.type || 'image/webp', ext };
+    }
+
+    async function uploadImageFile(inputEl) {
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+      const db = window.supabaseClient;
+      if (!db) {
+        setMediaStatus('Koneksi Supabase belum siap.', 'error');
+        return;
+      }
+      setMediaStatus('Mengompresi & mengunggah gambar ke server...', 'info');
+      try {
+        const token = await getAdminToken();
+        if (!token) throw new Error('Sesi Admin habis. Login ulang terlebih dahulu.');
+        const { blob, mime, ext } = await compressImageToWebp(file);
+        const path = 'balkon/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+        const { error } = await db.storage.from('site-media').upload(path, blob, {
+          contentType: mime,
+          cacheControl: '31536000',
+          upsert: true
+        });
+        if (error) throw new Error(error.message || 'Gagal upload ke storage site-media/balkon.');
+        const { data: pub } = db.storage.from('site-media').getPublicUrl(path);
+        const urlInput = document.getElementById('blog-article-image');
+        if (urlInput && pub?.publicUrl) urlInput.value = pub.publicUrl;
+        updateImagePreview();
+        const kb = Math.max(1, Math.round(blob.size / 1024));
+        setMediaStatus('Gambar terunggah permanen (' + kb + ' KB ' + ext.toUpperCase() + ').', 'success');
+        window.App?.ui?.toast?.('Gambar berhasil diunggah (' + kb + ' KB).', 'success');
+      } catch (err) {
+        const msg = err?.message || 'Gagal mengunggah gambar.';
+        setMediaStatus(msg, 'error');
+        window.App?.ui?.toast?.(msg, 'error');
+      } finally {
+        if (inputEl) inputEl.value = '';
+      }
+    }
+
+    async function importImageFromInput(btn) {
+      const urlInput = document.getElementById('blog-article-image');
+      const rawUrl = String(urlInput?.value || '').trim();
+      if (!rawUrl) {
+        setMediaStatus('Tempelkan link Google Drive atau Google Foto terlebih dahulu.', 'error');
+        return;
+      }
+      if (!isGoogleMediaUrl(rawUrl)) {
+        setMediaStatus('URL ini bukan link Google Drive / Google Foto (sudah bisa dipakai langsung jika HTTPS gambar).', 'info');
+        updateImagePreview();
+        return;
+      }
+      if (btn) btn.disabled = true;
+      setMediaStatus('Mengimpor gambar dari Google ke server Studihome...', 'info');
+      try {
+        const permanentUrl = await importGoogleImageUrl(rawUrl);
+        urlInput.value = permanentUrl;
+        updateImagePreview();
+        setMediaStatus('Berhasil diimpor permanen ke server Studihome (siap tayang & anti-403).', 'success');
+        window.App?.ui?.toast?.('Gambar Google Drive/Foto berhasil diimpor permanen!', 'success');
+      } catch (err) {
+        const msg = err?.message || 'Gagal mengimpor gambar Google.';
+        setMediaStatus(msg, 'error');
+        window.App?.ui?.toast?.(msg, 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
 
     async function hydrateFromSupabase() {
       const db = window.supabaseClient;
@@ -975,56 +1164,165 @@
           const key = String(mapped.slug || '').toLowerCase();
           if (!key) return;
           const prev = byKey.get(key);
-          if (!prev || String(prev.updatedAt || '') !== String(mapped.updatedAt || '') || prev.title !== mapped.title) {
+          if (!prev || String(prev.updatedAt || '') !== String(mapped.updatedAt || '') || prev.title !== mapped.title || prev.image !== mapped.image) {
             changed = true;
           }
           byKey.set(key, mapped);
         });
 
         if (changed) {
-          const merged = Array.from(byKey.values()).sort(
+          const merged = dedupeArticles(Array.from(byKey.values())).sort(
             (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
           );
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch {}
-          if (typeof api.renderHomePreview === 'function') { try { api.renderHomePreview(); } catch {} }
-          if (typeof api.renderList === 'function' && window.location.pathname.startsWith('/balkon')) {
-            try { api.renderList(); } catch {}
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          localStorage.setItem(VERSION_KEY, String(CURRENT_VERSION));
+          refreshAdminBlogListDom();
+          if (typeof window.dispatchEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('studihome:blog-synced', { detail: { count: merged.length } }));
           }
         }
-      } catch { /* fallback aman ke localStorage + SEED_ARTICLES */ }
-      finally { api.__hydrating = false; }
+      } catch { /* fallback lokal tetap aman */ } finally {
+        api.__hydrating = false;
+      }
     }
 
-    async function syncAndAutoPush(saved) {
-      const db = window.supabaseClient;
-      if (!db || !saved || !saved.slug) return;
-      try {
-        const { data: sessionData } = await db.auth.getSession();
-        const token = sessionData?.session?.access_token;
-        if (!token) return;
+    async function upsertArticleRow(db, row) {
+      let { error } = await db.from('blog_articles').upsert(row, { onConflict: 'id' });
+      if (error && /blog_articles_slug_key/i.test(String(error.message || ''))) {
+        const altRow = Object.assign({}, row, { slug: (row.slug.slice(0, 72) + '-' + Date.now().toString(36).slice(-4)).replace(/-+/g, '-') });
+        const retry = await db.from('blog_articles').upsert(altRow, { onConflict: 'id' });
+        if (!retry.error) return { row: altRow, error: null };
+        error = retry.error;
+      }
+      return { row, error };
+    }
 
-        const { error } = await db.from('blog_articles').upsert(toDbRow(saved), { onConflict: 'id' });
-        if (error) {
-          window.App?.ui?.toast?.('Tersimpan lokal (Cloud sync pending: jalankan Migrasi 47 di Supabase).', 'info');
-          return;
+    async function syncAndAutoPush(saved, opts = {}) {
+      const silent = !!opts.silent;
+      try {
+        const db = window.supabaseClient;
+        if (!db) {
+          if (!silent) window.App?.ui?.toast?.('Artikel baru tersimpan di perangkat ini (Supabase offline). Klik "Sinkronkan Lokal → Cloud" saat online.', 'error');
+          return { ok: false, reason: 'Supabase client belum siap' };
+        }
+        const token = await getAdminToken();
+        if (!token) {
+          if (!silent) window.App?.ui?.toast?.('Artikel baru tersimpan lokal saja (sesi Admin belum aktif/habis). Login ulang lalu klik "Sinkronkan Lokal → Cloud".', 'error');
+          return { ok: false, reason: 'Sesi Admin tidak aktif' };
         }
 
-        if (saved.status === 'published') {
+        if (isGoogleMediaUrl(saved.image)) {
+          try {
+            const permanentUrl = await importGoogleImageUrl(saved.image, token);
+            saved.image = permanentUrl;
+            const list = api.getAll().map(a => a.id === saved.id ? Object.assign({}, a, { image: permanentUrl }) : a);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(dedupeArticles(list)));
+            const imgInput = document.getElementById('blog-article-image');
+            if (imgInput && isGoogleMediaUrl(imgInput.value)) {
+              imgInput.value = permanentUrl;
+              updateImagePreview();
+            }
+          } catch (imgErr) {
+            if (!silent) window.App?.ui?.toast?.('Artikel tetap disimpan, namun impor gambar Google gagal: ' + (imgErr?.message || ''), 'error');
+          }
+        }
+
+        const row = toDbRow(saved);
+        if (row.slug !== saved.slug) {
+          saved.slug = row.slug;
+          const list = api.getAll().map(a => a.id === saved.id ? Object.assign({}, a, { slug: row.slug, title: row.title }) : a);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(dedupeArticles(list)));
+        }
+
+        const { row: finalRow, error } = await upsertArticleRow(db, row);
+        if (error) {
+          const reason = error.message || 'Gagal menyimpan ke tabel blog_articles.';
+          if (!silent) window.App?.ui?.toast?.('Gagal sinkron ke Cloud Supabase: ' + reason, 'error');
+          return { ok: false, reason };
+        }
+
+        if (finalRow.status === 'published') {
           const pushRes = await fetch('/api/blog-index-push', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-            body: JSON.stringify({ slug: saved.slug })
+            body: JSON.stringify({ slug: finalRow.slug })
           });
           const info = await pushRes.json().catch(() => ({}));
-          if (pushRes.ok && info.success) {
-            window.App?.ui?.toast?.('Cloud sync & Auto-Index (IndexNow + Google WebSub) berhasil!', 'success');
-          } else if (pushRes.status === 429) {
-            window.App?.ui?.toast?.('Tersimpan di Cloud! Auto-Index menunggu cooldown 10 menit.', 'info');
-          } else if (pushRes.status === 422 && info.error) {
-            window.App?.ui?.toast?.('Tersimpan di Cloud. ' + info.error, 'info');
+          if (!silent) {
+            if (pushRes.ok && info.success) {
+              window.App?.ui?.toast?.('Cloud sync & Auto-Index (IndexNow + Google WebSub) berhasil!', 'success');
+            } else if (pushRes.status === 429) {
+              window.App?.ui?.toast?.('Tersimpan di Cloud! Auto-Index menunggu cooldown 10 menit.', 'info');
+            } else if (pushRes.status === 422 && info.error) {
+              window.App?.ui?.toast?.('Tersimpan di Cloud Supabase. ' + info.error, 'info');
+            } else {
+              window.App?.ui?.toast?.('Tersimpan di Cloud Supabase! Siap tampil di semua perangkat.', 'success');
+            }
           }
+        } else if (!silent) {
+          window.App?.ui?.toast?.('Draft artikel tersimpan di Cloud Supabase.', 'success');
         }
-      } catch { /* jangan ganggu alur simpan lokal */ }
+        refreshAdminBlogListDom();
+        return { ok: true, slug: finalRow.slug };
+      } catch (err) {
+        const reason = err?.message || 'Koneksi terputus saat sinkron ke Cloud.';
+        if (!silent) window.App?.ui?.toast?.('Gagal sinkron Cloud: ' + reason, 'error');
+        return { ok: false, reason };
+      }
+    }
+
+    async function syncLocalToCloud(btn) {
+      const db = window.supabaseClient;
+      if (!db) {
+        window.App?.ui?.toast?.('Koneksi Supabase belum siap.', 'error');
+        return;
+      }
+      const token = await getAdminToken();
+      if (!token) {
+        window.App?.ui?.toast?.('Sesi Admin habis. Silakan login ulang dulu di perangkat ini.', 'error');
+        return;
+      }
+      const origLabel = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyinkronkan...'; }
+      try {
+        const { data: cloudRows, error } = await db.from('blog_articles').select('id,slug,updated_at,image').limit(300);
+        if (error) throw new Error(error.message);
+        const cloudById = new Map((cloudRows || []).map(r => [String(r.id), r]));
+        const cloudBySlug = new Map((cloudRows || []).map(r => [String(r.slug).toLowerCase(), r]));
+        const localAll = dedupeArticles(api.getAll());
+        const pending = localAll.filter(a => {
+          const byId = cloudById.get(String(a.id));
+          const bySlug = cloudBySlug.get(slugify(a.slug || a.title));
+          const existing = byId || bySlug;
+          if (!existing) return true;
+          if (isGoogleMediaUrl(a.image) || isGoogleMediaUrl(existing.image)) return true;
+          return new Date(a.updatedAt || 0).getTime() > (new Date(existing.updated_at || 0).getTime() + 5000);
+        });
+
+        if (!pending.length) {
+          await hydrateFromSupabase();
+          window.App?.ui?.toast?.('Semua artikel lokal sudah sinkron dengan Cloud Supabase.', 'success');
+          return;
+        }
+
+        let synced = 0;
+        let lastErr = '';
+        for (const art of pending) {
+          const res = await syncAndAutoPush(art, { silent: true });
+          if (res.ok) synced++; else lastErr = res.reason || lastErr;
+        }
+        await hydrateFromSupabase();
+        refreshAdminBlogListDom();
+        if (synced > 0) {
+          window.App?.ui?.toast?.(synced + ' artikel lokal berhasil didorong ke Cloud & tayang di semua perangkat!', 'success');
+        } else {
+          window.App?.ui?.toast?.('Gagal menyinkronkan artikel lokal: ' + (lastErr || 'Periksa sesi Admin.'), 'error');
+        }
+      } catch (err) {
+        window.App?.ui?.toast?.('Error sinkronisasi Cloud: ' + (err?.message || 'Coba lagi.'), 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
+      }
     }
 
     const origSave = api.save.bind(api);
@@ -1047,6 +1345,11 @@
       return result;
     };
 
+    api.isGoogleMediaUrl = isGoogleMediaUrl;
+    api.uploadImageFile = uploadImageFile;
+    api.importImageFromInput = importImageFromInput;
+    api.updateImagePreview = updateImagePreview;
+    api.syncLocalToCloud = syncLocalToCloud;
     api.syncFromCloud = hydrateFromSupabase;
     if (window.supabaseClient) hydrateFromSupabase();
     window.addEventListener('studihome:supabase-client-ready', hydrateFromSupabase, { once: true });

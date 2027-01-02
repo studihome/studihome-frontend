@@ -254,8 +254,8 @@ jobs:
 
           sw = Path('sw.js').read_text(encoding='utf-8')
           required_sw = [
-              "studihome-shell-v10",
-              "studihome-runtime-v3",
+              "studihome-shell-v11",
+              "studihome-runtime-v4",
               "cache.put(req, copy)",
               "if (!url.search)",
           ]
